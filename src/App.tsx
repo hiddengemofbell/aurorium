@@ -458,7 +458,7 @@ export default function App() {
   const podiumOrder = [podiumTopThree[1], podiumTopThree[0], podiumTopThree[2]];
 
   return (
-    <div className="relative min-h-screen bg-[#06070a] text-[#f1f2f5] font-sans selection:bg-red-500/40 selection:text-white">
+    <div className="relative min-h-[100dvh] w-full max-w-full overflow-x-hidden bg-[#06070a] text-[#f1f2f5] font-sans selection:bg-red-500/40 selection:text-white">
       {/* 1. Cinematic Scroll-Driven Video Background (Camera moves across bridge to castle gates) */}
       <ScrollVideoBackground />
 
@@ -478,12 +478,13 @@ export default function App() {
             ? 'bg-[#07090e]/95 backdrop-blur-md border-b border-red-500/20'
             : 'bg-gradient-to-b from-[#07090e]/90 to-transparent border-b border-transparent'
         }`}
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-8">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4 sm:gap-8">
           {/* Brand Wordmark */}
           <a
             href="#top"
-            className="font-display text-xl sm:text-2xl font-bold tracking-[0.28em] text-[#f4f1ea] hover:text-[#ef4444] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-sm"
+            className="font-display text-xl sm:text-2xl font-bold tracking-[0.24em] sm:tracking-[0.28em] text-[#f4f1ea] hover:text-[#ef4444] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-sm"
           >
             AURORIUM
           </a>
@@ -544,7 +545,8 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 md:hidden bg-[#07090e]/95 backdrop-blur-md flex flex-col"
+            className="fixed inset-0 z-50 md:hidden bg-[#07090e]/95 backdrop-blur-md flex flex-col safe-pb"
+            style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
           >
             <div className="h-16 px-4 flex items-center justify-between border-b border-red-500/20">
               <span className="font-display text-lg font-bold tracking-[0.22em] text-[#f4f1ea]">
@@ -592,22 +594,22 @@ export default function App() {
       ===================================================================== */}
       <section
         id="top"
-        className="relative z-10 min-h-screen flex flex-col items-center justify-center px-6 text-center overflow-hidden"
+        className="relative z-10 min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 text-center overflow-hidden"
       >
         <motion.div
           style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
-          className="relative z-10 max-w-4xl mx-auto pt-16 will-change-transform"
+          className="relative z-10 max-w-4xl mx-auto pt-16 sm:pt-20 will-change-transform px-2"
         >
           <h1
-            className="font-display font-bold tracking-[0.22em] text-[#f8f5ee] leading-[1.04] drop-shadow-[0_16px_50px_rgba(0,0,0,0.95)]"
-            style={{ fontSize: 'clamp(3.2rem, 8.5vw, 6.8rem)' }}
+            className="font-display font-bold tracking-[0.12em] sm:tracking-[0.22em] text-[#f8f5ee] leading-[1.06] drop-shadow-[0_16px_50px_rgba(0,0,0,0.95)] max-w-full"
+            style={{ fontSize: 'clamp(2.3rem, 11vw, 6.8rem)' }}
           >
             AURORIUM
           </h1>
 
-          <div className="w-20 h-0.5 bg-gradient-to-r from-transparent via-[#ef4444] to-transparent mx-auto my-7" />
+          <div className="w-16 sm:w-20 h-0.5 bg-gradient-to-r from-transparent via-[#ef4444] to-transparent mx-auto my-5 sm:my-7" />
 
-          <p className="max-w-2xl mx-auto text-base sm:text-lg md:text-xl leading-[1.7] text-[#e2e8f0] font-normal [text-wrap:pretty]">
+          <p className="max-w-2xl mx-auto text-sm sm:text-lg md:text-xl leading-[1.7] text-[#e2e8f0] font-normal [text-wrap:pretty]">
             Real Minecraft PvP and survival with zero pay-to-win. Steal hearts in Lifesteal or build your clan in Survival. PC, mobile, and console all play together.
           </p>
         </motion.div>
@@ -617,13 +619,13 @@ export default function App() {
           style={{ opacity: heroCueOpacity }}
           href="#about"
           aria-label="Scroll down to cross the bridge"
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 group inline-flex flex-col items-center gap-2.5 text-[#a3aab8] hover:text-[#ef4444] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-md px-3 py-2"
+          className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-10 group inline-flex flex-col items-center gap-2 text-[#a3aab8] hover:text-[#ef4444] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded-md px-3 py-2"
         >
-          <span className="text-[11px] tracking-[0.22em] uppercase font-semibold text-[#8e98aa] group-hover:text-[#ef4444] transition-colors whitespace-nowrap">
+          <span className="text-[10px] sm:text-[11px] tracking-[0.22em] uppercase font-semibold text-[#8e98aa] group-hover:text-[#ef4444] transition-colors whitespace-nowrap">
             Scroll to Enter
           </span>
           <span className="flex flex-col items-center">
-            <span className="w-px h-8 bg-gradient-to-b from-white/10 to-[#ef4444] group-hover:from-red-500/40 transition-colors" />
+            <span className="w-px h-6 sm:h-8 bg-gradient-to-b from-white/10 to-[#ef4444] group-hover:from-red-500/40 transition-colors" />
             <ChevronDown className="w-3.5 h-3.5 -mt-1 text-[#ef4444] transition-transform duration-200 group-hover:translate-y-1" />
           </span>
         </motion.a>
@@ -634,9 +636,9 @@ export default function App() {
             PHASE 2: ABOUT AURORIUM (CROSSING THE STONE BRIDGE)
             Transition: Smooth fade and rise as camera flies along the bridge
         ===================================================================== */}
-        <section id="about" className="py-24 sm:py-36 border-t border-red-500/20">
+        <section id="about" className="py-16 sm:py-28 lg:py-36 border-t border-red-500/20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               {/* Left Column Narrative */}
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
@@ -652,15 +654,15 @@ export default function App() {
                   <span className="text-[#9aa2b1]">Java &amp; Bedrock</span>
                 </div>
 
-                <h2 className="mt-5 font-display text-3xl sm:text-4xl font-semibold tracking-wide text-[#f4f1ea] leading-[1.2]">
+                <h2 className="mt-5 font-display text-2xl sm:text-4xl font-semibold tracking-wide text-[#f4f1ea] leading-[1.2]">
                   No paid ranks. No unfair kits. Just pure skill.
                 </h2>
 
-                <p className="mt-6 text-base leading-[1.8] text-[#a3aab8] font-normal [text-wrap:pretty]">
+                <p className="mt-5 sm:mt-6 text-sm sm:text-base leading-[1.8] text-[#a3aab8] font-normal [text-wrap:pretty]">
                   We built Aurorium for players who are tired of servers where whoever spends money wins every fight. Here, every weapon, heart, and coin is earned through actual gameplay. Win fights with skill, build wealth through trade, and play with friends on any device.
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-wider uppercase font-mono text-[#8a93a5]">
+                <div className="mt-7 sm:mt-8 pt-5 sm:pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-[11px] sm:text-xs tracking-wider uppercase font-mono text-[#8a93a5]">
                   <span>Java &amp; Bedrock Crossplay</span>
                   <span className="text-white/20" aria-hidden="true">·</span>
                   <span>100% No Pay-to-Win</span>
@@ -670,7 +672,7 @@ export default function App() {
               </motion.div>
 
               {/* Right 4 Pillars (Staggered Scroll Transition) */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 {[
                   {
                     icon: Gamepad2,
@@ -699,10 +701,10 @@ export default function App() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, amount: 0.2 }}
                     transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                    className="bg-[#0b0e15]/85 border border-red-500/20 backdrop-blur-md p-7 rounded-sm hover:border-red-500/50 hover:bg-[#0e121a]/90 transition-all duration-300"
+                    className="bg-[#0b0e15]/85 border border-red-500/20 backdrop-blur-md p-5 sm:p-7 rounded-sm hover:border-red-500/50 hover:bg-[#0e121a]/90 transition-all duration-300"
                   >
                     <pillar.icon className="w-5 h-5 text-[#ef4444]" />
-                    <h3 className="mt-4 text-base font-display font-semibold tracking-wide text-[#f4f1ea]">
+                    <h3 className="mt-3.5 sm:mt-4 text-sm sm:text-base font-display font-semibold tracking-wide text-[#f4f1ea]">
                       {pillar.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-[#9aa2b1] font-normal [text-wrap:pretty]">
@@ -719,7 +721,7 @@ export default function App() {
             PHASE 3: HOW TO JOIN AURORIUM (APPROACHING THE CITADEL GATES)
             Transition: Survival glides from left, Lifesteal glides from right
         ===================================================================== */}
-        <section id="servers" className="py-24 sm:py-36 border-t border-red-500/20">
+        <section id="servers" className="py-16 sm:py-28 lg:py-36 border-t border-red-500/20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -728,15 +730,15 @@ export default function App() {
               transition={{ duration: 0.6 }}
               className="max-w-2xl"
             >
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#f4f1ea]">
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#f4f1ea]">
                 How to Join Aurorium
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#9aa2b1] font-normal [text-wrap:pretty]">
+              <p className="mt-2.5 sm:mt-3 text-sm sm:text-base leading-relaxed text-[#9aa2b1] font-normal [text-wrap:pretty]">
                 Choose your realm below. Copy the server IP and Bedrock port to connect directly from Java (PC) or Bedrock (Mobile &amp; Console).
               </p>
             </motion.div>
 
-            <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
               {/* CARD 1: AURORIUM SURVIVAL */}
               <motion.article
                 initial={{ opacity: 0, x: -45 }}
@@ -752,50 +754,50 @@ export default function App() {
                   title="AURORIUM SURVIVAL"
                 />
 
-                <div className="flex flex-col flex-1 p-6 sm:p-8">
+                <div className="flex flex-col flex-1 p-5 sm:p-8">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-display text-xs font-semibold tracking-[0.16em] uppercase text-[#c5a059]">
+                    <span className="font-display text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-[#c5a059]">
                       Clans · Economy · Bounties
                     </span>
                     <Crown className="w-5 h-5 text-[#c5a059] shrink-0" />
                   </div>
 
-                  <h3 className="mt-3 font-display text-2xl sm:text-[1.75rem] font-bold text-[#f4f1ea] tracking-wide">
+                  <h3 className="mt-2.5 sm:mt-3 font-display text-xl sm:text-[1.75rem] font-bold text-[#f4f1ea] tracking-wide">
                     Aurorium Survival
                   </h3>
 
-                  <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#c5a059]/10 border border-[#c5a059]/30 text-xs font-mono font-semibold text-[#e6ca85] self-start">
+                  <div className="mt-2.5 inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-sm bg-[#c5a059]/10 border border-[#c5a059]/30 text-[11px] sm:text-xs font-mono font-semibold text-[#e6ca85] self-start">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#c5a059]" aria-hidden="true" />
                     <span>Minecraft 26.2 · Java &amp; Bedrock Crossplay</span>
                   </div>
 
-                  <p className="mt-4 text-sm sm:text-[15px] leading-[1.75] text-[#a3aab8] font-normal [text-wrap:pretty]">
+                  <p className="mt-3.5 sm:mt-4 text-xs sm:text-[15px] leading-[1.75] text-[#a3aab8] font-normal [text-wrap:pretty]">
                     Team up with your friends, build massive bases, trade on the player-run auction house, and hunt down bounties placed on your enemies.
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 text-sm text-[#c7cdd8] border-t border-white/[0.06] pt-6 font-normal">
-                    <li className="flex items-start gap-3">
+                  <ul className="mt-5 sm:mt-6 space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-[#c7cdd8] border-t border-white/[0.06] pt-5 sm:pt-6 font-normal">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#c5a059] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">Clan Wars:</strong>{' '}
                         Create a team with <code className="font-mono text-xs text-[#e6ca85]">/team</code>, build bases, and raid rivals.
                       </span>
                     </li>
-                    <li className="flex items-start gap-3">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#c5a059] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">Player Economy:</strong>{' '}
                         Buy and sell rare loot with other players using <code className="font-mono text-xs text-[#e6ca85]">/ah</code>.
                       </span>
                     </li>
-                    <li className="flex items-start gap-3">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#c5a059] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">Wanted Bounties:</strong>{' '}
                         Put cash rewards on rival players using <code className="font-mono text-xs text-[#e6ca85]">/bounty</code>.
                       </span>
                     </li>
-                    <li className="flex items-start gap-3">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#c5a059] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">Villagers &amp; String:</strong>{' '}
@@ -804,43 +806,43 @@ export default function App() {
                     </li>
                   </ul>
 
-                  <div className="mt-auto pt-8 border-t border-white/[0.08]">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 border-b border-white/[0.06]">
+                  <div className="mt-auto pt-6 sm:pt-8 border-t border-white/[0.08]">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 py-3 border-b border-white/[0.06]">
                       <div>
-                        <span className="block text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                        <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
                           Minecraft Version
                         </span>
-                        <span className="mt-1 block font-mono text-sm sm:text-base font-bold text-[#e6ca85] tabular-nums">
+                        <span className="mt-1 block font-mono text-xs sm:text-base font-bold text-[#e6ca85] tabular-nums">
                           26.2 (Java &amp; Bedrock)
                         </span>
                       </div>
-                      <div className="sm:border-l sm:border-white/[0.07] sm:pl-4">
-                        <span className="block text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                      <div className="border-l border-white/[0.07] pl-3 sm:pl-4">
+                        <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
                           Bedrock Port
                         </span>
-                        <span className="mt-1 block font-mono text-sm sm:text-base font-bold text-[#c5a059] tabular-nums">
+                        <span className="mt-1 block font-mono text-xs sm:text-base font-bold text-[#c5a059] tabular-nums">
                           19304
                         </span>
                       </div>
                     </div>
 
                     <div className="py-3">
-                      <span className="block text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                      <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
                         Server Address (Java &amp; Bedrock)
                       </span>
                       <span className="mt-1 block font-mono text-xs sm:text-sm font-bold text-[#f4f1ea] break-all select-all">
                         auroriumsmp.net.atbphosting.com
                       </span>
-                      <span className="mt-1 block text-[11px] text-[#8e98aa] font-mono">
+                      <span className="mt-1 block text-[10px] sm:text-[11px] text-[#8e98aa] font-mono break-all">
                         Direct IP: <span className="text-[#d7dce6]">104.234.6.170:25608</span> · Bedrock Port: <span className="text-[#c5a059]">19304</span>
                       </span>
                     </div>
 
-                    <div className="mt-2 flex flex-col gap-3">
+                    <div className="mt-2 flex flex-col gap-2.5 sm:gap-3">
                       <button
                         type="button"
                         onClick={() => copyToClipboard('auroriumsmp.net.atbphosting.com', 'survival-ip')}
-                        className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
+                        className={`w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
                           copiedId === 'survival-ip'
                             ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
                             : 'bg-[#c5a059] hover:bg-[#d4b06a] text-[#07090e] border-[#e6ca85]/40 shadow-sm'
@@ -859,7 +861,7 @@ export default function App() {
                         )}
                       </button>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => openWiki('survival')}
@@ -899,43 +901,43 @@ export default function App() {
                   title="AURORIUM LIFESTEAL"
                 />
 
-                <div className="flex flex-col flex-1 p-6 sm:p-8">
+                <div className="flex flex-col flex-1 p-5 sm:p-8">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-display text-xs font-semibold tracking-[0.16em] uppercase text-[#ef4444]">
+                    <span className="font-display text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-[#ef4444]">
                       Hardcore PvP · Steal Hearts · Custom Recipes
                     </span>
                     <Heart className="w-5 h-5 text-[#ef4444] shrink-0 fill-[#ef4444]/30" />
                   </div>
 
-                  <h3 className="mt-3 font-display text-2xl sm:text-[1.75rem] font-bold text-[#f4f1ea] tracking-wide">
+                  <h3 className="mt-2.5 sm:mt-3 font-display text-xl sm:text-[1.75rem] font-bold text-[#f4f1ea] tracking-wide">
                     Aurorium Lifesteal
                   </h3>
 
-                  <div className="mt-2.5 inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-red-500/10 border border-red-500/30 text-xs font-mono font-semibold text-[#f87171] self-start">
+                  <div className="mt-2.5 inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-sm bg-red-500/10 border border-red-500/30 text-[11px] sm:text-xs font-mono font-semibold text-[#f87171] self-start">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" aria-hidden="true" />
                     <span>Minecraft 1.21.11 · Java &amp; Bedrock Crossplay</span>
                   </div>
 
-                  <p className="mt-4 text-sm sm:text-[15px] leading-[1.75] text-[#a3aab8] font-normal [text-wrap:pretty]">
+                  <p className="mt-3.5 sm:mt-4 text-xs sm:text-[15px] leading-[1.75] text-[#a3aab8] font-normal [text-wrap:pretty]">
                     High-stakes combat. Every player you kill gives you one of their permanent hearts. Lose all your hearts and get eliminated.
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 text-sm text-[#c7cdd8] border-t border-white/[0.06] pt-6 font-normal">
-                    <li className="flex items-start gap-3">
+                  <ul className="mt-5 sm:mt-6 space-y-2 sm:space-y-2.5 text-xs sm:text-sm text-[#c7cdd8] border-t border-white/[0.06] pt-5 sm:pt-6 font-normal">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#ef4444] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">Steal Hearts on Kill:</strong>{' '}
                         Gain +1 permanent heart every time you defeat a player (up to 20 hearts max).
                       </span>
                     </li>
-                    <li className="flex items-start gap-3">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#ef4444] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">Death Penalty:</strong>{' '}
                         Lose a heart every time you die. If you hit 0 hearts, you are eliminated.
                       </span>
                     </li>
-                    <li className="flex items-start gap-3">
+                    <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#ef4444] shrink-0" />
                       <span>
                         <strong className="font-semibold text-[#f1f2f5]">ClickVillagers &amp; String:</strong>{' '}
@@ -944,43 +946,43 @@ export default function App() {
                     </li>
                   </ul>
 
-                  <div className="mt-auto pt-8 border-t border-white/[0.08]">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 border-b border-white/[0.06]">
+                  <div className="mt-auto pt-6 sm:pt-8 border-t border-white/[0.08]">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 py-3 border-b border-white/[0.06]">
                       <div>
-                        <span className="block text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                        <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
                           Minecraft Version
                         </span>
-                        <span className="mt-1 block font-mono text-sm sm:text-base font-bold text-[#f87171] tabular-nums">
+                        <span className="mt-1 block font-mono text-xs sm:text-base font-bold text-[#f87171] tabular-nums">
                           1.21.11 (Java &amp; Bedrock)
                         </span>
                       </div>
-                      <div className="sm:border-l sm:border-white/[0.07] sm:pl-4">
-                        <span className="block text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                      <div className="border-l border-white/[0.07] pl-3 sm:pl-4">
+                        <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
                           Bedrock Port
                         </span>
-                        <span className="mt-1 block font-mono text-sm sm:text-base font-bold text-[#ef4444] tabular-nums">
+                        <span className="mt-1 block font-mono text-xs sm:text-base font-bold text-[#ef4444] tabular-nums">
                           19719
                         </span>
                       </div>
                     </div>
 
                     <div className="py-3">
-                      <span className="block text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                      <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
                         Server Address (Java &amp; Bedrock)
                       </span>
                       <span className="mt-1 block font-mono text-xs sm:text-sm font-bold text-[#f4f1ea] break-all select-all">
                         aurorium.atbp.fun
                       </span>
-                      <span className="mt-1 block text-[11px] text-[#8e98aa] font-mono">
+                      <span className="mt-1 block text-[10px] sm:text-[11px] text-[#8e98aa] font-mono break-all">
                         Direct IP: <span className="text-[#d7dce6]">104.234.6.170:25664</span> · Bedrock Port: <span className="text-[#ef4444]">19719</span>
                       </span>
                     </div>
 
-                    <div className="mt-2 flex flex-col gap-3">
+                    <div className="mt-2 flex flex-col gap-2.5 sm:gap-3">
                       <button
                         type="button"
                         onClick={() => copyToClipboard('aurorium.atbp.fun', 'lifesteal-ip')}
-                        className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
+                        className={`w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
                           copiedId === 'lifesteal-ip'
                             ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
                             : 'bg-[#dc2626] hover:bg-[#b91c1c] text-white border-red-500/50 shadow-sm'
@@ -999,7 +1001,7 @@ export default function App() {
                         )}
                       </button>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => openWiki('lifesteal')}
@@ -1031,7 +1033,7 @@ export default function App() {
             PHASE 4: SURVIVAL HALL OF FAME (RANKINGS)
             Podiums rise and steps sequence in for Richest, Top Clans, and Most Wanted
         ===================================================================== */}
-        <section id="rankings" className="py-24 sm:py-36 border-t border-red-500/20">
+        <section id="rankings" className="py-16 sm:py-28 lg:py-36 border-t border-red-500/20">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
             {/* Header + Category Tabs */}
             <motion.div
@@ -1046,10 +1048,10 @@ export default function App() {
                   <Crown className="w-3.5 h-3.5 text-[#e6ca85]" />
                   <span>Season 2 Rankings · Aurorium Survival</span>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#f4f1ea]">
+                <h2 className="font-display text-2xl sm:text-4xl font-semibold text-[#f4f1ea]">
                   Survival Hall of Fame
                 </h2>
-                <p className="mt-2 text-sm text-[#9aa2b1] font-normal [text-wrap:pretty]">
+                <p className="mt-2 text-xs sm:text-sm text-[#9aa2b1] font-normal [text-wrap:pretty]">
                   Live server standings for realm wealth, clan supremacy, and active wilderness bounties.
                 </p>
               </div>
@@ -1058,7 +1060,7 @@ export default function App() {
               <div
                 role="tablist"
                 aria-label="Select survival ranking category"
-                className="inline-flex p-1 rounded-sm bg-[#0d1017]/90 border border-[#c5a059]/35 self-start lg:self-auto backdrop-blur-sm"
+                className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center p-1 rounded-sm bg-[#0d1017]/90 border border-[#c5a059]/35 self-start lg:self-auto backdrop-blur-sm gap-1 overflow-x-auto no-scrollbar"
               >
                 {(
                   [
@@ -1075,7 +1077,7 @@ export default function App() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setSurvivalCategory(key)}
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-sm font-display text-xs font-bold tracking-wider uppercase transition-all duration-200 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 sm:py-2.5 min-h-[44px] rounded-sm font-display text-[10px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-200 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
                           ? 'bg-[#c5a059] text-[#07090e] shadow-sm font-bold'
                           : 'text-[#9aa2b1] hover:text-[#f1f2f5] hover:bg-white/[0.04]'
@@ -1090,16 +1092,16 @@ export default function App() {
             </motion.div>
 
             {/* Synchronized Plugin Status Banner */}
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#c5a059]/20 pb-4 text-xs">
-              <div className="flex items-center gap-2.5 text-[#9aa2b1]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" aria-hidden="true" />
-                <span className="font-mono text-[#e6ca85]">
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-[#c5a059]/20 pb-4 text-xs">
+              <div className="flex items-center gap-2 text-[#9aa2b1]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] shrink-0" aria-hidden="true" />
+                <span className="font-mono text-[#e6ca85] text-[11px] sm:text-xs break-words">
                   {survivalCategory === 'richest' && 'Vault Economy · Synchronized via /bal & Player Auctions'}
                   {survivalCategory === 'clans' && 'BetterTeams Guilds · Ranked by Total Net Worth & Raid Victories'}
                   {survivalCategory === 'bounties' && 'AuroriumBounties · Live High-Value Headhunt Contracts'}
                 </span>
               </div>
-              <div className="text-[#8a93a5] font-mono text-[11px] uppercase tracking-wider">
+              <div className="text-[#8a93a5] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0">
                 Synced Weekly · Last Updated {LEADERBOARDS_LAST_UPDATED}
               </div>
             </div>
@@ -1158,7 +1160,7 @@ export default function App() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, delay: medalTheme.delay, ease: [0.16, 1, 0.3, 1] }}
-                        className={`relative rounded-sm border p-6 text-center overflow-hidden backdrop-blur-md ${medalTheme.border} ${medalTheme.orderMobile} ${medalTheme.elevation}`}
+                        className={`relative rounded-sm border p-4 sm:p-6 text-center overflow-hidden backdrop-blur-md ${medalTheme.border} ${medalTheme.orderMobile} ${medalTheme.elevation}`}
                       >
                         <div className={`absolute top-0 inset-x-0 h-[2px] ${medalTheme.topBar}`} aria-hidden="true" />
 
@@ -1167,24 +1169,24 @@ export default function App() {
                           <span>{medalTheme.label}</span>
                         </div>
 
-                        <div className="mt-5 flex justify-center">
+                        <div className="mt-4 sm:mt-5 flex justify-center">
                           <PlayerAvatar
                             username={entry.avatarUser}
-                            size={isFirst ? 82 : 68}
+                            size={isFirst ? 76 : 64}
                             accent="amber"
                             className={medalTheme.avatarRing}
                           />
                         </div>
 
-                        <h3 className="mt-4 font-display text-lg font-semibold text-[#f4f1ea] tracking-wide truncate">
+                        <h3 className="mt-3.5 sm:mt-4 font-display text-base sm:text-lg font-semibold text-[#f4f1ea] tracking-wide truncate">
                           {entry.name}
                         </h3>
                         <p className="mt-1 text-xs text-[#8a93a5] font-light truncate">
                           {entry.secondaryLabel}
                         </p>
 
-                        <div className="mt-5 pt-4 border-t border-white/[0.06]">
-                          <div className="font-mono text-xl sm:text-2xl font-bold tabular-nums text-[#e6ca85]">
+                        <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/[0.06]">
+                          <div className="font-mono text-lg sm:text-2xl font-bold tabular-nums text-[#e6ca85]">
                             {entry.metricDisplay}
                           </div>
                           <div className="mt-1 text-xs text-[#7c8596] font-mono tabular-nums">
@@ -1198,17 +1200,21 @@ export default function App() {
 
                 {/* ROSTER TABLE */}
                 <div className="mt-8 rounded-sm border border-[#c5a059]/25 bg-[#0c0f16]/95 backdrop-blur-md overflow-hidden shadow-2xl">
+                  <div className="sm:hidden px-4 py-2 text-[10px] text-[#8a93a5] font-mono flex items-center justify-between border-b border-[#c5a059]/20 bg-[#080b10]">
+                    <span>← Swipe table horizontally →</span>
+                    <span className="text-[#c5a059]">Top 10 Standings</span>
+                  </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse min-w-[600px]">
+                    <table className="w-full text-left border-collapse min-w-[560px]">
                       <thead>
                         <tr className="border-b border-[#c5a059]/20 text-[11px] font-display font-semibold tracking-[0.18em] uppercase text-[#8a93a5] bg-[#080b10]">
-                          <th className="py-4 pl-6 pr-3 w-20">Rank</th>
-                          <th className="py-4 px-4">
+                          <th className="py-3.5 sm:py-4 pl-4 sm:pl-6 pr-2 sm:pr-3 w-16 sm:w-20">Rank</th>
+                          <th className="py-3.5 sm:py-4 px-3 sm:px-4">
                             {survivalCategory === 'clans' ? 'Clan' : 'Player'}
                           </th>
-                          <th className="py-4 px-4">{currentBoard.secondaryHeader}</th>
-                          <th className="py-4 px-4 hidden sm:table-cell">Season Record</th>
-                          <th className="py-4 pl-4 pr-6 text-right">{currentBoard.metricHeader}</th>
+                          <th className="py-3.5 sm:py-4 px-3 sm:px-4">{currentBoard.secondaryHeader}</th>
+                          <th className="py-3.5 sm:py-4 px-3 sm:px-4 hidden sm:table-cell">Season Record</th>
+                          <th className="py-3.5 sm:py-4 pl-3 sm:pl-4 pr-4 sm:pr-6 text-right">{currentBoard.metricHeader}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-white/[0.05] text-sm">
@@ -1268,22 +1274,22 @@ export default function App() {
       {/* =====================================================================
           FOOTER
       ===================================================================== */}
-      <footer className="relative z-10 border-t border-red-500/20 bg-[#06080d]/90 backdrop-blur-md py-14">
+      <footer className="relative z-10 border-t border-red-500/20 bg-[#06080d]/90 backdrop-blur-md py-10 sm:py-14 safe-pb">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-white/[0.06]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-white/[0.06]">
             <div>
               <a
                 href="#top"
-                className="font-display text-xl font-bold tracking-[0.22em] text-[#f4f1ea] hover:text-[#ef4444] transition-colors"
+                className="font-display text-lg sm:text-xl font-bold tracking-[0.22em] text-[#f4f1ea] hover:text-[#ef4444] transition-colors"
               >
                 AURORIUM
               </a>
-              <p className="mt-2 text-xs tracking-[0.12em] uppercase text-[#7c8596]">
+              <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-xs tracking-[0.12em] uppercase text-[#7c8596]">
                 Season 2 Active · Java &amp; Bedrock Crossplay
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 text-sm text-[#9aa2b1]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs sm:text-sm text-[#9aa2b1]">
               <a href="#about" className="hover:text-[#f1f2f5] transition-colors whitespace-nowrap">
                 About
               </a>
@@ -1319,10 +1325,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 text-xs text-[#94a3b8]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-6 sm:mt-8 flex flex-col gap-3 sm:gap-4 text-[11px] sm:text-xs text-[#94a3b8]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <p>© {new Date().getFullYear()} Aurorium. All rights reserved.</p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
                 <button
                   type="button"
                   onClick={() => openLegal('terms')}
@@ -1346,7 +1352,7 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <p className="text-[#7c8596]">
+            <p className="text-[#7c8596] text-[10px] sm:text-xs">
               Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
             </p>
           </div>
@@ -1374,16 +1380,16 @@ export default function App() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-              className="relative w-full max-w-2xl h-full bg-[#0b0e15] border-l border-red-500/30 flex flex-col shadow-2xl"
+              className="relative w-full max-w-full sm:max-w-2xl h-full bg-[#0b0e15] border-l border-red-500/30 flex flex-col shadow-2xl safe-pb"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Drawer Header */}
-              <div className="flex items-center justify-between gap-4 px-6 py-5 border-b border-white/[0.08]">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-white/[0.08]">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <ScrollText className="w-5 h-5 text-[#ef4444] shrink-0" />
                   <h2
                     id="wiki-drawer-title"
-                    className="font-display text-lg sm:text-xl font-semibold text-[#f4f1ea] truncate"
+                    className="font-display text-base sm:text-xl font-semibold text-[#f4f1ea] truncate"
                   >
                     Aurorium Rules &amp; Commands
                   </h2>
@@ -1399,7 +1405,7 @@ export default function App() {
               </div>
 
               {/* Tab Bar */}
-              <div className="px-6 py-3 border-b border-white/[0.08] bg-[#080a0f] flex items-center gap-2 overflow-x-auto">
+              <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-white/[0.08] bg-[#080a0f] flex items-center gap-2 overflow-x-auto no-scrollbar">
                 {(
                   [
                     { key: 'rules', label: 'Server Rules' },
@@ -1431,7 +1437,7 @@ export default function App() {
               </div>
 
               {/* Content */}
-              <div className="flex-1 overflow-y-auto px-6 py-7">
+              <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7 safe-pb">
                 <AnimatePresence mode="wait">
                   {wikiTab === 'rules' && (
                     <motion.div

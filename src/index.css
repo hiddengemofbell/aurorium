@@ -11,13 +11,18 @@
     background-color: #07090e;
     color: #f1f2f5;
     font-family: var(--font-sans);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     background-color: #07090e;
     overflow-x: hidden;
+    width: 100%;
+    min-width: 320px;
+    touch-action: pan-y;
   }
 
   h1,
@@ -30,12 +35,14 @@
 /* Crisp pixel rendering for Minecraft player heads */
 .pixel-avatar {
   image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
 }
 
 /* Subtle dark obsidian scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -49,6 +56,20 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #30384b;
+}
+
+/* Hide scrollbar for mobile clean tab scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile Safe Areas */
+.safe-pb {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
 }
 
 @media (prefers-reduced-motion: reduce) {

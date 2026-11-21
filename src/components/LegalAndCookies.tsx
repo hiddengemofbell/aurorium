@@ -220,17 +220,17 @@ export function CookieConsentBanner({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-4 inset-x-4 sm:left-6 sm:right-auto sm:max-w-md z-40 rounded-md border border-white/15 bg-[#0b0e15]/95 backdrop-blur-md p-5 shadow-2xl"
+          className="fixed bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 sm:left-6 sm:right-auto sm:max-w-md z-40 rounded-md border border-white/15 bg-[#0b0e15]/95 backdrop-blur-md p-4 sm:p-5 shadow-2xl safe-pb"
         >
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-sm bg-[#c5a059]/15 border border-[#c5a059]/35 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-sm bg-[#c5a059]/15 border border-[#c5a059]/35 flex items-center justify-center shrink-0 mt-0.5">
               <Cookie className="w-4 h-4 text-[#e6ca85]" />
             </div>
             <div className="min-w-0">
               <h2 className="font-display text-sm font-semibold tracking-wide text-[#f4f1ea]">
                 Cookie Preferences
               </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#9aa2b1] [text-wrap:pretty]">
+              <p className="mt-1 text-xs leading-relaxed text-[#9aa2b1] [text-wrap:pretty]">
                 We use strictly necessary cookies to remember your settings and optional cookies only with your permission. Read our{' '}
                 <button
                   type="button"
@@ -252,25 +252,25 @@ export function CookieConsentBanner({
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="mt-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <button
               type="button"
               onClick={onAcceptAll}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-sm bg-[#c5a059] hover:bg-[#d4b06a] active:scale-[0.98] text-[#07090e] font-display text-xs font-bold tracking-wider uppercase transition-all duration-150 cursor-pointer"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[40px] rounded-sm bg-[#c5a059] hover:bg-[#d4b06a] active:scale-[0.98] text-[#07090e] font-display text-xs font-bold tracking-wider uppercase transition-all duration-150 cursor-pointer"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={onRejectOptional}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center px-3.5 py-2 min-h-[38px] rounded-sm border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] active:scale-[0.98] text-[#d7dce6] font-display text-xs font-semibold tracking-wider uppercase transition-all duration-150 cursor-pointer"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center px-3.5 py-2 min-h-[40px] rounded-sm border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] active:scale-[0.98] text-[#d7dce6] font-display text-xs font-semibold tracking-wider uppercase transition-all duration-150 cursor-pointer"
             >
               Reject Optional
             </button>
             <button
               type="button"
               onClick={onOpenCustomize}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] rounded-sm text-xs font-medium text-[#9aa2b1] hover:text-white hover:bg-white/[0.05] active:scale-[0.98] transition-all duration-150 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[40px] rounded-sm text-xs font-medium text-[#9aa2b1] hover:text-white hover:bg-white/[0.05] active:scale-[0.98] transition-all duration-150 cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Customize</span>
@@ -342,16 +342,16 @@ export function LegalDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-            className="relative w-full max-w-2xl h-full bg-[#0b0e15] border-l border-[#c5a059]/30 flex flex-col shadow-2xl"
+            className="relative w-full max-w-full sm:max-w-2xl h-full bg-[#0b0e15] border-l border-[#c5a059]/30 flex flex-col shadow-2xl safe-pb"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 px-6 py-5 border-b border-white/[0.08]">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-white/[0.08]">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <ShieldCheck className="w-5 h-5 text-[#c5a059] shrink-0" />
                 <h2
                   id="legal-drawer-title"
-                  className="font-display text-lg sm:text-xl font-semibold text-[#f4f1ea] truncate"
+                  className="font-display text-base sm:text-xl font-semibold text-[#f4f1ea] truncate"
                 >
                   Legal &amp; Privacy Center
                 </h2>
@@ -370,7 +370,7 @@ export function LegalDrawer({
             <div
               role="tablist"
               aria-label="Legal and cookie sections"
-              className="px-6 py-3 border-b border-white/[0.08] bg-[#080a0f] flex items-center gap-2 overflow-x-auto"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-white/[0.08] bg-[#080a0f] flex items-center gap-2 overflow-x-auto no-scrollbar"
             >
               {(
                 [

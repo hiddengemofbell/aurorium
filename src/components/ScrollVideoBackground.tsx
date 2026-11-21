@@ -31,8 +31,11 @@ export default function ScrollVideoBackground() {
     let lastTimestamp = performance.now();
 
     const getScrollProgress = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      const scrollHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+      const clientHeight = window.innerHeight || document.documentElement.clientHeight;
+      const maxScroll = Math.max(1, scrollHeight - clientHeight);
+      const currentScroll = window.scrollY || window.pageYOffset || 0;
+      return Math.min(1, Math.max(0, currentScroll / maxScroll));
     };
 
     const drawImageCover = (img: HTMLImageElement, alpha: number) => {
@@ -80,7 +83,10 @@ export default function ScrollVideoBackground() {
     };
 
     const handleResize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Cap DPR at 1.5 on mobile to conserve memory and preserve 60fps performance
+      const isMobile = window.innerWidth < 768;
+      const maxDpr = isMobile ? 1.5 : 2;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       canvasWidth = Math.floor(window.innerWidth * dpr);
       canvasHeight = Math.floor(window.innerHeight * dpr);
       canvas.width = canvasWidth;
@@ -119,13 +125,14 @@ export default function ScrollVideoBackground() {
     };
 
     loadFrame(0);
-    // Load every 4th frame first for fast coarse coverage, then fill in the rest
+    // Coarse-to-fine loading for fast interactive rendering on all mobile network speeds
     for (let i = 4; i < FRAME_COUNT; i += 4) loadFrame(i);
     for (let i = 1; i < FRAME_COUNT; i++) {
       if (i % 4 !== 0) loadFrame(i);
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('touchmove', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize);
 
     // Frame-rate independent smooth animation loop
@@ -134,7 +141,7 @@ export default function ScrollVideoBackground() {
       lastTimestamp = now;
 
       // Smoothly catch up to scroll target (responsive, zero sluggishness)
-      const smoothing = 1 - Math.exp(-18 * dt);
+      const smoothing = 1 - Math.exp(-20 * dt);
       const diff = targetProgress - currentProgress;
 
       if (Math.abs(diff) > 0.00005) {
@@ -156,23 +163,29 @@ export default function ScrollVideoBackground() {
     return () => {
       isCancelled = true;
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('touchmove', handleScroll);
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#06070a]" aria-hidden="true">
+    <div
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#06070a]"
+      aria-hidden="true"
+      style={{ touchAction: 'pan-y' }}
+    >
       {/* 60fps/120fps Hardware-Accelerated Frame Sequence Canvas */}
       <canvas
         ref={canvasRef}
         className={`absolute inset-0 w-full h-full transition-opacity duration-500 ease-out ${
           firstFrameReady ? 'opacity-95' : 'opacity-0'
         }`}
+        style={{ touchAction: 'pan-y' }}
       />
 
-      {/* Cinematic Contrast Overlay to keep UI typography crisp & legible */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#06070a]/65 via-[#07090e]/35 to-[#06080d]/85" />
+      {/* Cinematic Contrast Overlay to keep UI typography crisp & legible across light/dark backgrounds */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#06070a]/75 via-[#07090e]/45 to-[#06080d]/90" />
     </div>
   );
 }
