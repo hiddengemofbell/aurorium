@@ -1,0 +1,266 @@
+{
+  "lastUpdated": "2026-11-21T19:47:56.686Z",
+  "boards": {
+    "richest": {
+      "label": "The Richest",
+      "metricHeader": "Balance",
+      "secondaryHeader": "Clan",
+      "entries": [
+        {
+          "rank": 1,
+          "name": "Buldaaak",
+          "avatarUser": "Buldaaak",
+          "secondaryLabel": "Starsbucks",
+          "metricDisplay": "$65,405,428",
+          "subMetric": "Rank #1 All-Time"
+        },
+        {
+          "rank": 2,
+          "name": "Yuchiboy",
+          "avatarUser": "Yuchiboy",
+          "secondaryLabel": "Komorebi (Leader)",
+          "metricDisplay": "$9,957,964",
+          "subMetric": "Rank #2 All-Time"
+        },
+        {
+          "rank": 3,
+          "name": ".Bambow4996",
+          "avatarUser": "Bambow4996",
+          "secondaryLabel": "Komorebi",
+          "metricDisplay": "$7,538,616",
+          "subMetric": "Rank #3 All-Time"
+        },
+        {
+          "rank": 4,
+          "name": "frostun",
+          "avatarUser": "frostun",
+          "secondaryLabel": "revenants (Leader)",
+          "metricDisplay": "$6,932,605",
+          "subMetric": "Top 5 Economy"
+        },
+        {
+          "rank": 5,
+          "name": "loloboy009",
+          "avatarUser": "loloboy009",
+          "secondaryLabel": "Komorebi",
+          "metricDisplay": "$2,033,950",
+          "subMetric": "Top 5 Economy"
+        },
+        {
+          "rank": 6,
+          "name": ".Fince18",
+          "avatarUser": "Fince18",
+          "secondaryLabel": "Nomads",
+          "metricDisplay": "$1,070,560",
+          "subMetric": "Top Trader"
+        },
+        {
+          "rank": 7,
+          "name": "CardoDalisay",
+          "avatarUser": "CardoDalisay",
+          "secondaryLabel": "Nomads",
+          "metricDisplay": "$1,036,225",
+          "subMetric": "Top Trader"
+        },
+        {
+          "rank": 8,
+          "name": "tizkaizen",
+          "avatarUser": "tizkaizen",
+          "secondaryLabel": "Starsbucks",
+          "metricDisplay": "$628,345",
+          "subMetric": "Active Trader"
+        },
+        {
+          "rank": 9,
+          "name": "ellie",
+          "avatarUser": "ellie",
+          "secondaryLabel": "OBLIVION",
+          "metricDisplay": "$557,067",
+          "subMetric": "Active Trader"
+        },
+        {
+          "rank": 10,
+          "name": ".Betapai6502",
+          "avatarUser": "Betapai6502",
+          "secondaryLabel": "Komorebi",
+          "metricDisplay": "$552,156",
+          "subMetric": "Active Trader"
+        }
+      ]
+    },
+    "clans": {
+      "label": "Top Clans",
+      "metricHeader": "Clan Power",
+      "secondaryHeader": "Leader",
+      "entries": [
+        {
+          "rank": 1,
+          "name": "revenants",
+          "avatarUser": "frostun",
+          "secondaryLabel": "frostun · 4 Members",
+          "metricDisplay": "15 Score",
+          "subMetric": "Top Raid Score"
+        },
+        {
+          "rank": 2,
+          "name": "Komorebi",
+          "avatarUser": "Yuchiboy",
+          "secondaryLabel": "Yuchiboy · 8 Members",
+          "metricDisplay": "5 Score",
+          "subMetric": "Active Clan"
+        },
+        {
+          "rank": 3,
+          "name": "ESMIRINGHOYS",
+          "avatarUser": "kevinuwu13045",
+          "secondaryLabel": "kevinuwu13045 · 1 Member",
+          "metricDisplay": "5 Score",
+          "subMetric": "Active Clan"
+        },
+        {
+          "rank": 4,
+          "name": "Menace",
+          "avatarUser": "ariiiixd",
+          "secondaryLabel": "ariiiixd · 1 Member",
+          "metricDisplay": "3 Score",
+          "subMetric": "Active Clan"
+        },
+        {
+          "rank": 5,
+          "name": "OBLIVION",
+          "avatarUser": "jeyzii",
+          "secondaryLabel": "jeyzii · 3 Members",
+          "metricDisplay": "2 Score",
+          "subMetric": "Active Clan"
+        },
+        {
+          "rank": 6,
+          "name": "Nomads",
+          "avatarUser": "DiamondPro555",
+          "secondaryLabel": "DiamondPro555 · 35 Members",
+          "metricDisplay": "1 Score",
+          "subMetric": "Largest Faction"
+        },
+        {
+          "rank": 7,
+          "name": "Starsbucks",
+          "avatarUser": "_Honeydew_",
+          "secondaryLabel": "_Honeydew_ · 6 Members",
+          "metricDisplay": "6 Members",
+          "subMetric": "Active Guild"
+        },
+        {
+          "rank": 8,
+          "name": "GOLD",
+          "avatarUser": "LMAO",
+          "secondaryLabel": "LMAO · 1 Member",
+          "metricDisplay": "Level 1",
+          "subMetric": "Active Guild"
+        },
+        {
+          "rank": 9,
+          "name": "xSRZ",
+          "avatarUser": "Ryukaze_",
+          "secondaryLabel": "Ryukaze_ · 1 Member",
+          "metricDisplay": "Level 1",
+          "subMetric": "Active Guild"
+        },
+        {
+          "rank": 10,
+          "name": "Stellaris",
+          "avatarUser": "GohanGrey",
+          "secondaryLabel": "GohanGrey · 1 Member",
+          "metricDisplay": "Level 1",
+          "subMetric": "Active Guild"
+        }
+      ]
+    },
+    "bounties": {
+      "label": "Most Wanted",
+      "metricHeader": "Bounty / Kills",
+      "secondaryHeader": "Contract / Clan",
+      "entries": [
+        {
+          "rank": 1,
+          "name": ".Betapai6502",
+          "avatarUser": "Betapai6502",
+          "secondaryLabel": "Contract by Catastr0phe",
+          "metricDisplay": "ACTIVE BOUNTY",
+          "subMetric": "Reason: y not"
+        },
+        {
+          "rank": 2,
+          "name": "ariiiixd",
+          "avatarUser": "ariiiixd",
+          "secondaryLabel": "Menace (Leader)",
+          "metricDisplay": "10 Kills",
+          "subMetric": "Top Outlaw Slayer"
+        },
+        {
+          "rank": 3,
+          "name": "kevinuwu13045",
+          "avatarUser": "kevinuwu13045",
+          "secondaryLabel": "ESMIRINGHOYS (Leader)",
+          "metricDisplay": "7 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 4,
+          "name": "tastyw4ffles",
+          "avatarUser": "tastyw4ffles",
+          "secondaryLabel": "revenants",
+          "metricDisplay": "7 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 5,
+          "name": "Yuchiboy",
+          "avatarUser": "Yuchiboy",
+          "secondaryLabel": "Komorebi (Leader)",
+          "metricDisplay": "7 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 6,
+          "name": "frostun",
+          "avatarUser": "frostun",
+          "secondaryLabel": "revenants (Leader)",
+          "metricDisplay": "6 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 7,
+          "name": "ellie",
+          "avatarUser": "ellie",
+          "secondaryLabel": "OBLIVION",
+          "metricDisplay": "4 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 8,
+          "name": "YSH",
+          "avatarUser": "YSH",
+          "secondaryLabel": "Komorebi",
+          "metricDisplay": "3 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 9,
+          "name": "MissingYotsuba",
+          "avatarUser": "MissingYotsuba",
+          "secondaryLabel": "Nomads",
+          "metricDisplay": "2 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 10,
+          "name": "Catastr0phe",
+          "avatarUser": "Catastr0phe",
+          "secondaryLabel": "revenants",
+          "metricDisplay": "2 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        }
+      ]
+    }
+  }
+}
