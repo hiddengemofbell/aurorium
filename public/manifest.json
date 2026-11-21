@@ -1,0 +1,17 @@
+{
+  "name": "Aurorium Minecraft Server",
+  "short_name": "Aurorium",
+  "description": "Seamless Java & Bedrock crossplay Minecraft Survival and Lifesteal realms. Zero pay-to-win.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#dc2626",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

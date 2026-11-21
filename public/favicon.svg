@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="50%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+  </defs>
+  <!-- Shield Background -->
+  <path d="M32 4 L54 12 C54 36 32 58 32 58 C32 58 10 36 10 12 Z" fill="url(#shieldGrad)" stroke="#fca5a5" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Inner Border Accent -->
+  <path d="M32 9 L49 15 C49 34 32 52 32 52 C32 52 15 34 15 15 Z" fill="#0b0e15" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Stylized Aurorium "A" Crest -->
+  <path d="M32 17 L43 43 L37 43 L34 35 L30 35 L27 43 L21 43 Z M32 23.5 L30.5 30 L33.5 30 Z" fill="url(#goldGrad)" />
+  <!-- Crimson Ruby Star -->
+  <polygon points="32,29 33.5,33 37.5,33 34.5,35.5 35.5,39.5 32,37 28.5,39.5 29.5,35.5 26.5,33 30.5,33" fill="#ef4444" stroke="#fca5a5" stroke-width="0.5"/>
+</svg>

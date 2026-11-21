@@ -1,0 +1,49 @@
+name: Weekly Leaderboard Sync
+
+on:
+  schedule:
+    # Runs automatically every Monday at 00:00 UTC (08:00 AM PHT)
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync live leaderboards from ATBP Hosting
+        env:
+          PTERODACTYL_API_KEY: ${{ secrets.PTERODACTYL_API_KEY }}
+          PTERODACTYL_PANEL_URL: https://panel.atbphosting.com
+          PTERODACTYL_SERVER_ID: 72a7567d
+        run: npm run sync-leaderboards
+
+      - name: Verify production build
+        run: npm run build
+
+      - name: Commit and push updated leaderboards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet src/data/leaderboards.json; then
+            echo "No leaderboard changes detected."
+            exit 0
+          fi
+          git add src/data/leaderboards.json
+          git commit -m "chore(leaderboards): weekly automated sync"
+          git push
