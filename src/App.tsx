@@ -129,15 +129,16 @@ function RankingsCountdown() {
       />
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#c5a059]/40 bg-[#c5a059]/10 text-[#e6ca85] text-[11px] font-display font-semibold tracking-[0.2em] uppercase">
         <Clock className="w-3.5 h-3.5 text-[#e6ca85]" />
-        <span>Fresh Season Launch</span>
+        <span>Aurorium Rework Launch</span>
       </div>
 
       <h3 className="mt-5 font-display text-2xl sm:text-3xl font-semibold text-[#f4f1ea] tracking-wide">
-        Aurorium Starts Monday at 5:00 PM
+        Aurorium Rework Drops Monday at 5:00 PM
       </h3>
       <p className="mt-2.5 max-w-xl mx-auto text-xs sm:text-sm text-[#9aa2b1] leading-relaxed [text-wrap:pretty]">
-        Every fortune, clan empire, and bounty starts from zero. Be there when the gates open to
-        claim the first #1 spot on The Richest, Top Clans, and Most Wanted leaderboards.
+        The realm is getting a full rework—and the race for the top starts from zero. Jump in when
+        the gates open to claim the first #1 spot on The Richest, Top Clans, and Most Wanted
+        leaderboards.
       </p>
 
       <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-xl mx-auto">
@@ -157,7 +158,7 @@ function RankingsCountdown() {
       </div>
 
       <p className="mt-7 font-mono text-[11px] uppercase tracking-wider text-[#7c8596]">
-        Gates Open · Monday, 5:00 PM PHT (UTC+8)
+        Rework Goes Live · Monday, 5:00 PM PHT (UTC+8)
       </p>
     </div>
   );
@@ -1191,7 +1192,7 @@ export default function App() {
               </div>
               <div className="text-[#8a93a5] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0">
                 {currentBoard.entries.length === 0
-                  ? 'Launch Countdown · Monday 5:00 PM PHT'
+                  ? 'Rework Countdown · Monday 5:00 PM PHT'
                   : `Synced Weekly · Last Updated ${LEADERBOARDS_LAST_UPDATED}`}
               </div>
             </div>
