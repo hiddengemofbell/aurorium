@@ -248,16 +248,20 @@ function PlayerAvatar({
 
   const cleanUsername = username.replace(/^\./, '');
 
-  if (failed) {
+  if (failed || !cleanUsername) {
     return (
       <div
         style={{ width: size, height: size }}
         className={`flex items-center justify-center rounded-md border font-display font-bold select-none shrink-0 ${fallbackPalette} ${className}`}
-        aria-label={`${username} avatar`}
+        aria-label={`${username || 'Clan'} emblem`}
       >
-        <span style={{ fontSize: Math.max(12, Math.round(size * 0.36)) }}>
-          {cleanUsername.slice(0, 2).toUpperCase()}
-        </span>
+        {cleanUsername ? (
+          <span style={{ fontSize: Math.max(12, Math.round(size * 0.36)) }}>
+            {cleanUsername.slice(0, 2).toUpperCase()}
+          </span>
+        ) : (
+          <Shield style={{ width: Math.round(size * 0.48), height: Math.round(size * 0.48) }} />
+        )}
       </div>
     );
   }
@@ -1181,9 +1185,11 @@ export default function App() {
                         <h3 className="mt-3.5 sm:mt-4 font-display text-base sm:text-lg font-semibold text-[#f4f1ea] tracking-wide truncate">
                           {entry.name}
                         </h3>
-                        <p className="mt-1 text-xs text-[#8a93a5] font-light truncate">
-                          {entry.secondaryLabel}
-                        </p>
+                        {entry.secondaryLabel && (
+                          <p className="mt-1 text-xs text-[#8a93a5] font-light truncate">
+                            {entry.secondaryLabel}
+                          </p>
+                        )}
 
                         <div className="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-white/[0.06]">
                           <div className="font-mono text-lg sm:text-2xl font-bold tabular-nums text-[#e6ca85]">
@@ -1212,7 +1218,9 @@ export default function App() {
                           <th className="py-3.5 sm:py-4 px-3 sm:px-4">
                             {survivalCategory === 'clans' ? 'Clan' : 'Player'}
                           </th>
-                          <th className="py-3.5 sm:py-4 px-3 sm:px-4">{currentBoard.secondaryHeader}</th>
+                          {currentBoard.secondaryHeader && (
+                            <th className="py-3.5 sm:py-4 px-3 sm:px-4">{currentBoard.secondaryHeader}</th>
+                          )}
                           <th className="py-3.5 sm:py-4 px-3 sm:px-4 hidden sm:table-cell">Season Record</th>
                           <th className="py-3.5 sm:py-4 pl-3 sm:pl-4 pr-4 sm:pr-6 text-right">{currentBoard.metricHeader}</th>
                         </tr>
@@ -1248,9 +1256,11 @@ export default function App() {
                                   </span>
                                 </div>
                               </td>
-                              <td className="py-3.5 px-4 text-[#9aa2b1] whitespace-nowrap font-light">
-                                {row.secondaryLabel}
-                              </td>
+                              {currentBoard.secondaryHeader && (
+                                <td className="py-3.5 px-4 text-[#9aa2b1] whitespace-nowrap font-light">
+                                  {row.secondaryLabel}
+                                </td>
+                              )}
                               <td className="py-3.5 px-4 text-[#7c8596] font-mono text-xs tabular-nums hidden sm:table-cell whitespace-nowrap">
                                 {row.subMetric}
                               </td>

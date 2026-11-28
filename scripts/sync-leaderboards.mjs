@@ -205,11 +205,11 @@ async function main() {
     })
   ).filter(Boolean);
 
-  // Map each player UUID -> Clan label
+  // Map each player UUID -> Clan label (hide leader role)
   const uuidToClan = new Map();
   for (const team of teams) {
     for (const p of team.players) {
-      uuidToClan.set(p.uuid, p.role === 'OWNER' ? `${team.name} (Leader)` : team.name);
+      uuidToClan.set(p.uuid, team.name);
     }
   }
   console.log(`[sync] Loaded ${teams.length} clans.`);
@@ -245,8 +245,6 @@ async function main() {
     .sort((a, b) => b.score - a.score || b.players.length - a.players.length)
     .slice(0, 10)
     .map((t, idx) => {
-      const owner = t.players.find((p) => p.role === 'OWNER') || t.players[0];
-      const ownerName = (owner && uuidToName.get(owner.uuid)) || 'Unknown';
       const memberLabel = `${t.players.length} ${t.players.length === 1 ? 'Member' : 'Members'}`;
       const metricDisplay =
         t.score > 0 ? `${t.score} Score` : t.players.length >= 5 ? memberLabel : `Level ${t.level}`;
@@ -262,8 +260,8 @@ async function main() {
       return {
         rank: idx + 1,
         name: t.name,
-        avatarUser: stripBedrockPrefix(ownerName),
-        secondaryLabel: `${ownerName} · ${memberLabel}`,
+        avatarUser: '',
+        secondaryLabel: '',
         metricDisplay,
         subMetric,
       };
@@ -355,7 +353,7 @@ async function main() {
       clans: {
         label: 'Top Clans',
         metricHeader: 'Clan Power',
-        secondaryHeader: 'Leader',
+        secondaryHeader: '',
         entries: clanEntries,
       },
       bounties: {

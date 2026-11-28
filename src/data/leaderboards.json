@@ -18,7 +18,7 @@
           "rank": 2,
           "name": "Yuchiboy",
           "avatarUser": "Yuchiboy",
-          "secondaryLabel": "Komorebi (Leader)",
+          "secondaryLabel": "Komorebi",
           "metricDisplay": "$9,957,964",
           "subMetric": "Rank #2 All-Time"
         },
@@ -34,7 +34,7 @@
           "rank": 4,
           "name": "frostun",
           "avatarUser": "frostun",
-          "secondaryLabel": "revenants (Leader)",
+          "secondaryLabel": "revenants",
           "metricDisplay": "$6,932,605",
           "subMetric": "Top 5 Economy"
         },
@@ -91,85 +91,85 @@
     "clans": {
       "label": "Top Clans",
       "metricHeader": "Clan Power",
-      "secondaryHeader": "Leader",
+      "secondaryHeader": "",
       "entries": [
         {
           "rank": 1,
           "name": "revenants",
-          "avatarUser": "frostun",
-          "secondaryLabel": "frostun · 4 Members",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "15 Score",
           "subMetric": "Top Raid Score"
         },
         {
           "rank": 2,
           "name": "Komorebi",
-          "avatarUser": "Yuchiboy",
-          "secondaryLabel": "Yuchiboy · 8 Members",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "5 Score",
           "subMetric": "Active Clan"
         },
         {
           "rank": 3,
           "name": "ESMIRINGHOYS",
-          "avatarUser": "kevinuwu13045",
-          "secondaryLabel": "kevinuwu13045 · 1 Member",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "5 Score",
           "subMetric": "Active Clan"
         },
         {
           "rank": 4,
           "name": "Menace",
-          "avatarUser": "ariiiixd",
-          "secondaryLabel": "ariiiixd · 1 Member",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "3 Score",
           "subMetric": "Active Clan"
         },
         {
           "rank": 5,
           "name": "OBLIVION",
-          "avatarUser": "jeyzii",
-          "secondaryLabel": "jeyzii · 3 Members",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "2 Score",
           "subMetric": "Active Clan"
         },
         {
           "rank": 6,
           "name": "Nomads",
-          "avatarUser": "DiamondPro555",
-          "secondaryLabel": "DiamondPro555 · 35 Members",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "1 Score",
           "subMetric": "Largest Faction"
         },
         {
           "rank": 7,
           "name": "Starsbucks",
-          "avatarUser": "_Honeydew_",
-          "secondaryLabel": "_Honeydew_ · 6 Members",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "6 Members",
           "subMetric": "Active Guild"
         },
         {
           "rank": 8,
           "name": "GOLD",
-          "avatarUser": "LMAO",
-          "secondaryLabel": "LMAO · 1 Member",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "Level 1",
           "subMetric": "Active Guild"
         },
         {
           "rank": 9,
           "name": "xSRZ",
-          "avatarUser": "Ryukaze_",
-          "secondaryLabel": "Ryukaze_ · 1 Member",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "Level 1",
           "subMetric": "Active Guild"
         },
         {
           "rank": 10,
           "name": "Stellaris",
-          "avatarUser": "GohanGrey",
-          "secondaryLabel": "GohanGrey · 1 Member",
+          "avatarUser": "",
+          "secondaryLabel": "",
           "metricDisplay": "Level 1",
           "subMetric": "Active Guild"
         }
@@ -192,7 +192,7 @@
           "rank": 2,
           "name": "ariiiixd",
           "avatarUser": "ariiiixd",
-          "secondaryLabel": "Menace (Leader)",
+          "secondaryLabel": "Menace",
           "metricDisplay": "10 Kills",
           "subMetric": "Top Outlaw Slayer"
         },
@@ -200,7 +200,7 @@
           "rank": 3,
           "name": "kevinuwu13045",
           "avatarUser": "kevinuwu13045",
-          "secondaryLabel": "ESMIRINGHOYS (Leader)",
+          "secondaryLabel": "ESMIRINGHOYS",
           "metricDisplay": "7 Kills",
           "subMetric": "Confirmed PvP Kills"
         },
@@ -216,7 +216,7 @@
           "rank": 5,
           "name": "Yuchiboy",
           "avatarUser": "Yuchiboy",
-          "secondaryLabel": "Komorebi (Leader)",
+          "secondaryLabel": "Komorebi",
           "metricDisplay": "7 Kills",
           "subMetric": "Confirmed PvP Kills"
         },
@@ -224,7 +224,7 @@
           "rank": 6,
           "name": "frostun",
           "avatarUser": "frostun",
-          "secondaryLabel": "revenants (Leader)",
+          "secondaryLabel": "revenants",
           "metricDisplay": "6 Kills",
           "subMetric": "Confirmed PvP Kills"
         },
