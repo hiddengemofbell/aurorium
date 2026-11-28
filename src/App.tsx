@@ -4,6 +4,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Clock,
   Coins,
   Compass,
   Copy,
@@ -78,6 +79,89 @@ const LEADERBOARDS_LAST_UPDATED = new Date(leaderboardData.lastUpdated).toLocale
   'en-US',
   { month: 'short', day: 'numeric', year: 'numeric' }
 );
+
+function getNextMonday5PmPhtMs(nowMs: number): number {
+  const PHT_OFFSET_MS = 8 * 60 * 60 * 1000;
+  const pht = new Date(nowMs + PHT_OFFSET_MS);
+  const phtDay = pht.getUTCDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+  let daysUntilMonday = (1 - phtDay + 7) % 7;
+  if (daysUntilMonday === 0 && pht.getUTCHours() >= 17) {
+    daysUntilMonday = 7;
+  }
+  return Date.UTC(
+    pht.getUTCFullYear(),
+    pht.getUTCMonth(),
+    pht.getUTCDate() + daysUntilMonday,
+    9, // 09:00 UTC = 17:00 (5:00 PM) PHT
+    0,
+    0,
+    0
+  );
+}
+
+function RankingsCountdown() {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const targetMs = getNextMonday5PmPhtMs(nowMs);
+  const diffSec = Math.max(0, Math.floor((targetMs - nowMs) / 1000));
+  const days = Math.floor(diffSec / 86400);
+  const hours = Math.floor((diffSec % 86400) / 3600);
+  const minutes = Math.floor((diffSec % 3600) / 60);
+  const seconds = diffSec % 60;
+
+  const units = [
+    { label: 'Days', value: String(days).padStart(2, '0') },
+    { label: 'Hours', value: String(hours).padStart(2, '0') },
+    { label: 'Minutes', value: String(minutes).padStart(2, '0') },
+    { label: 'Seconds', value: String(seconds).padStart(2, '0') },
+  ];
+
+  return (
+    <div className="mt-10 relative rounded-sm border border-[#c5a059]/35 bg-[#0c0f16]/95 backdrop-blur-md px-5 py-10 sm:px-10 sm:py-14 text-center overflow-hidden shadow-2xl">
+      <div
+        className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#c5a059] to-transparent"
+        aria-hidden="true"
+      />
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#c5a059]/40 bg-[#c5a059]/10 text-[#e6ca85] text-[11px] font-display font-semibold tracking-[0.2em] uppercase">
+        <Clock className="w-3.5 h-3.5 text-[#e6ca85]" />
+        <span>Leaderboard Reset Countdown</span>
+      </div>
+
+      <h3 className="mt-5 font-display text-2xl sm:text-3xl font-semibold text-[#f4f1ea] tracking-wide">
+        Rankings Return Monday at 5:00 PM
+      </h3>
+      <p className="mt-2.5 max-w-xl mx-auto text-xs sm:text-sm text-[#9aa2b1] leading-relaxed [text-wrap:pretty]">
+        All standings have been reset for a fresh start. Live leaderboards for The Richest, Top
+        Clans, and Most Wanted will unlock once the reset goes live.
+      </p>
+
+      <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-xl mx-auto">
+        {units.map(({ label, value }) => (
+          <div
+            key={label}
+            className="rounded-sm border border-[#c5a059]/25 bg-[#080b10]/95 py-4 sm:py-5 px-3 shadow-inner"
+          >
+            <div className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-[#e6ca85] leading-none">
+              {value}
+            </div>
+            <div className="mt-2 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a93a5]">
+              {label}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-7 font-mono text-[11px] uppercase tracking-wider text-[#7c8596]">
+        Scheduled Restart · Monday, 5:00 PM PHT (UTC+8)
+      </p>
+    </div>
+  );
+}
 
 // ============================================================================
 // WIKI & RULES CONTENT
@@ -1106,11 +1190,16 @@ export default function App() {
                 </span>
               </div>
               <div className="text-[#8a93a5] font-mono text-[10px] sm:text-[11px] uppercase tracking-wider shrink-0">
-                Synced Weekly · Last Updated {LEADERBOARDS_LAST_UPDATED}
+                {currentBoard.entries.length === 0
+                  ? 'Resetting · Monday 5:00 PM PHT'
+                  : `Synced Weekly · Last Updated ${LEADERBOARDS_LAST_UPDATED}`}
               </div>
             </div>
 
-            {/* TOP 3 PODIUM & ROSTER TABLE */}
+            {/* TOP 3 PODIUM & ROSTER TABLE (or Reset Countdown when wiped) */}
+            {currentBoard.entries.length === 0 ? (
+              <RankingsCountdown />
+            ) : (
             <AnimatePresence mode="wait">
               <motion.div
                 key={survivalCategory}
@@ -1276,6 +1365,7 @@ export default function App() {
                 </div>
               </motion.div>
             </AnimatePresence>
+            )}
           </div>
         </section>
 
