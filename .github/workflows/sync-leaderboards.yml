@@ -2,8 +2,8 @@ name: Weekly Leaderboard Sync
 
 on:
   schedule:
-    # Runs automatically every Monday at 00:00 UTC (08:00 AM PHT)
-    - cron: '0 0 * * 1'
+    # Runs automatically every Monday at 09:00 UTC (05:00 PM PHT)
+    - cron: '0 9 * * 1'
   workflow_dispatch:
 
 permissions:
