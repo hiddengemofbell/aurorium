@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import ScrollVideoBackground from './components/ScrollVideoBackground';
+import AuroriumWiki from './components/AuroriumWiki';
 import leaderboardData from './data/leaderboards.json';
 import {
   CookieConsentBanner,
@@ -196,11 +197,12 @@ const GENERAL_RULES = [
 
 const SURVIVAL_COMMAND_CATEGORIES = [
   {
-    category: 'Clans & Guilds',
-    tag: 'BetterTeams',
+    category: 'Clans & Guilds (GUI)',
+    tag: 'BetterTeamGUI',
     icon: Shield,
     commands: [
-      { cmd: '/team create <name>', desc: 'Found a new clan and establish your faction.' },
+      { cmd: '/team', desc: 'Open the interactive Clan GUI (works on Java & Bedrock) to create, invite, manage members, homes, treasury, and storage.' },
+      { cmd: '/team create <name>', desc: 'Found a new clan with a random faction color.' },
       { cmd: '/team invite <player>', desc: 'Send an invitation to a player to join your clan.' },
       { cmd: '/team join <name>', desc: 'Accept an invite and join the clan.' },
       { cmd: '/team leave', desc: 'Leave your current clan.' },
@@ -210,54 +212,69 @@ const SURVIVAL_COMMAND_CATEGORIES = [
       { cmd: '/team deposit <amount>', desc: 'Deposit cash into the shared clan treasury.' },
       { cmd: '/team echest', desc: 'Open the shared clan storage chest.' },
       { cmd: '/team pvp', desc: 'Toggle friendly fire between clan members.' },
-      { cmd: '/team info [name]', desc: 'View clan roster, leader, score, and rank.' },
+      { cmd: '/team info [name]', desc: 'View clan roster, score, level, and rank.' },
     ],
   },
   {
-    category: 'Economy & Trading',
-    tag: 'Vault & Auctions',
-    icon: Coins,
-    commands: [
-      { cmd: '/bal', desc: 'Check your current account cash balance.' },
-      { cmd: '/pay <player> <amount>', desc: 'Transfer money directly to another player.' },
-      { cmd: '/ah', desc: 'Open the global player Auction House menu.' },
-      { cmd: '/ah sell <price>', desc: 'Hold an item in hand and list it for sale on /ah.' },
-      { cmd: '/ah expired', desc: 'View and collect your unsold or expired auction items.' },
-      { cmd: '/shop', desc: 'Browse the server merchant market for resources.' },
-    ],
-  },
-  {
-    category: 'Bounties & Events',
-    tag: 'AuroriumBounties',
-    icon: Crosshair,
-    commands: [
-      { cmd: '/bounty set <player> <amount>', desc: 'Place a cash bounty contract on an enemy player.' },
-      { cmd: '/bounty list', desc: 'View active bounty contracts and rewards.' },
-      { cmd: '/bounty top', desc: 'View the realm\'s most wanted outlaws.' },
-      { cmd: '/events', desc: 'View active wilderness event coordinates and caravans.' },
-    ],
-  },
-  {
-    category: 'Shadow Duels',
+    category: 'Shadow Arena (GUI & Kits)',
     tag: 'AuroriumArena',
     icon: Swords,
     commands: [
-      { cmd: '/shadowpvp queue', desc: 'Enter the free matchmaking queue for a mystery 1v1 duel (alias: /shadowduel).' },
-      { cmd: '/shadowpvp wager <amount>', desc: 'Queue for a duel with a cash wager on the line (e.g. /shadowpvp wager 1000).' },
-      { cmd: '/shadowpvp leave', desc: 'Leave the duel matchmaking queue.' },
-      { cmd: '/shadowpvp stats', desc: 'Check your personal arena records: wins, losses, win streak, and total wager earnings.' },
+      { cmd: '/shadowpvp', desc: 'Open the Shadow Arena GUI to choose Ranked, Practice, or Wager duels and pick your kit (aliases: /shadowduel, /blindpvp).' },
+      { cmd: '/shadowpvp ranked [mace|sword]', desc: 'Queue for competitive Elo matchmaking with disguised identities using the Mace & Spear or Pure Sword kit.' },
+      { cmd: '/shadowpvp practice [mace|sword]', desc: 'Queue for a free unranked 1v1 mystery duel with zero Elo or money risk (alias: /shadowpvp queue).' },
+      { cmd: '/shadowpvp wager [amount] [mace|sword]', desc: 'Open the Wager GUI ($500–$10k presets or custom bet) or queue directly—winner takes 2x in escrow.' },
+      { cmd: '/shadowpvp spectate', desc: 'Spectate an ongoing Shadow Arena duel live (alias: /shadowpvp spec).' },
+      { cmd: '/shadowpvp leave', desc: 'Leave the matchmaking queue or stop spectating.' },
+      { cmd: '/shadowpvp stats', desc: 'Check your Elo rating, wins, losses, win streak, and total wager earnings.' },
     ],
   },
   {
-    category: 'Teleportation & Bases',
-    tag: 'Essentials',
+    category: 'Relics & Starter Kit (GUI)',
+    tag: 'AuroriumRelics',
+    icon: Crown,
+    commands: [
+      { cmd: '/starter', desc: 'Claim your one-time Iron Starter Kit right when you join (aliases: /kit, /starterkit).' },
+      { cmd: '/au', desc: 'Open the Aurorium Relics GUI to inspect server relics and live info.' },
+      { cmd: '/relics', desc: 'View all 1-of-1 Server Relics (Mace, Riftblade, Echo Horn, Umbra), their abilities, cooldowns, and current holders.' },
+      { cmd: '/events', desc: 'View active wilderness bosses and dynamic world events.' },
+    ],
+  },
+  {
+    category: 'Economy & Trading (GUI)',
+    tag: 'ExcellentEconomy & AH',
+    icon: Coins,
+    commands: [
+      { cmd: '/shop', desc: 'Open the server merchant Shop GUI to buy and sell resources.' },
+      { cmd: '/ah', desc: 'Open the global player Auction House GUI.' },
+      { cmd: '/ah sell <price>', desc: 'Hold an item in hand and list it for sale on /ah.' },
+      { cmd: '/ah expired', desc: 'View and collect your unsold or expired auction items.' },
+      { cmd: '/bal', desc: 'Check your current account cash balance (alias: /balance).' },
+      { cmd: '/baltop', desc: 'View the richest players on the server.' },
+      { cmd: '/pay <player> <amount>', desc: 'Transfer money directly to another player.' },
+    ],
+  },
+  {
+    category: 'Bounties & Contracts',
+    tag: 'AuroriumBounties',
+    icon: Crosshair,
+    commands: [
+      { cmd: '/bounty place <player> <amount> [reason]', desc: 'Place a staff-verified cash bounty contract (min $100, posted to Discord; aliases: /bounties, /b).' },
+      { cmd: '/bounty list', desc: 'View all active bounty contracts and rewards.' },
+      { cmd: '/bounty check <player>', desc: 'Check if a specific player currently has an active bounty.' },
+      { cmd: '/bounty cancel', desc: 'Cancel an active bounty you placed.' },
+    ],
+  },
+  {
+    category: 'Teleportation & Homes (GUI)',
+    tag: 'DrTeleport',
     icon: Compass,
     commands: [
-      { cmd: '/spawn', desc: 'Teleport directly back to the server spawn sanctuary.' },
+      { cmd: '/homes', desc: 'Open the Homes GUI to view, teleport to, and manage your saved waypoints (up to 5 homes).' },
       { cmd: '/sethome <name>', desc: 'Save a private waypoint at your current location.' },
       { cmd: '/home <name>', desc: 'Teleport to one of your saved home locations.' },
       { cmd: '/delhome <name>', desc: 'Delete a saved home waypoint.' },
-      { cmd: '/homes', desc: 'List all of your saved home locations.' },
+      { cmd: '/spawn', desc: 'Teleport directly back to the server spawn sanctuary.' },
       { cmd: '/tpa <player>', desc: 'Send a teleport request to another player.' },
       { cmd: '/tpahere <player>', desc: 'Request another player to teleport to your position.' },
       { cmd: '/tpaccept', desc: 'Accept an incoming teleport request.' },
@@ -294,13 +311,48 @@ const SURVIVAL_COMMAND_CATEGORIES = [
     ],
   },
   {
-    category: 'Utilities & Resources',
-    tag: 'AuroriumString & Villagers',
+    category: 'Utilities & Survival QoL',
+    tag: 'Graves, Villagers & QoL',
     icon: Package,
     commands: [
-      { cmd: '/string', desc: 'Fills all empty inventory slots with 64x stacks of string for instant cobwebs, scaffolding, and duels (unlimited).' },
-      { cmd: 'Right-Click (Bucket)', desc: 'Right-click any Villager with an empty bucket to instantly scoop them into a portable Villager Bucket (no sneaking required!). Place down anywhere with all trades and discounts preserved.' },
+      { cmd: '/giveup', desc: 'Skip the 3-minute Ghost Revive timer and respawn at your bed immediately (your grave keeps loot for 10 minutes).' },
+      { cmd: 'Right-Click (Bucket)', desc: 'Right-click any Villager, Wandering Trader, or Zombie Villager with an empty bucket to scoop them up with all trades and discounts preserved.' },
+      { cmd: 'Sneak + Mine', desc: 'Hold Shift (sneak) while mining ores with VeinMiner to break the entire ore vein at once.' },
+      { cmd: '/register & /login', desc: 'Secure your account on first join using SparkLogin so nobody can access your profile.' },
     ],
+  },
+];
+
+const SURVIVAL_PLAY_TIPS = [
+  {
+    step: '01',
+    title: 'Claim Your Starter Kit & Hide Your Base',
+    tip: 'Register with /register on join, run /starter for your one-time Iron Starter Kit, then travel far from spawn before building. Manage up to 5 waypoints in the /homes GUI and stash valuables in your expanded Bigger Ender Chest.',
+  },
+  {
+    step: '02',
+    title: 'Use Built-In GUIs for Everything',
+    tip: 'No need to memorize every subcommand—run /team for the Clan GUI, /shadowpvp for the Arena & Kit Selector GUI, /au for the Relics GUI, /homes for Homes, /shop for the Server Market, and /ah for the Auction House.',
+  },
+  {
+    step: '03',
+    title: 'Master Shadow Arena Kits & Wagers',
+    tip: 'Fight disguised 1v1s in /shadowpvp across Ranked (Elo), Practice (free), or Wager (2x payout) modes. Pick between Mace & Spear (Density III Mace, Sharp IV Lunge II Spear, 32 Wind Charges, 1 Totem) or Pure Sword (Sharp V Sword, Healing II & Speed II, no totems or shield stalling).',
+  },
+  {
+    step: '04',
+    title: 'Graves & 3-Minute Teammate Revives',
+    tip: 'Dying starts a 3-minute Ghost Revive window—teammates can punch your gravestone 3 times to revive you on the spot. Type /giveup to respawn at your bed immediately; your tombstone holds your loot safely for 10 minutes.',
+  },
+  {
+    step: '05',
+    title: 'Hunt 1-of-1 Relics & Auto-Bounties',
+    tip: 'Check /relics to track the 1-of-1 Mace, Riftblade, Echo Horn, and Umbra—holding one triggers a live Manhunt with coordinate leaks. Rack up PvP kills and Auto-Bounties scale from Wanted ($100k) to Notorious ($350k) and Public Enemy ($1M).',
+  },
+  {
+    step: '06',
+    title: 'Smart Farming, Villagers & Crossplay Voice',
+    tip: 'Hold Shift while mining ores (VeinMiner), scoop Villagers with an empty bucket (unlimited trades + anti-inflation), and stack SmartSpawners. Java & Bedrock (Port 19304) share Simple Voice Chat proximity audio; Nether & End unlock via progression events.',
   },
 ];
 
@@ -431,9 +483,10 @@ export default function App() {
     return 'richest';
   });
   const [survivalCommandCategory, setSurvivalCommandCategory] = useState<string>('all');
-  const [expandedCategories, setExpandedCategories] = useState<string[]>(['Clans & Guilds']);
+  const [expandedCategories, setExpandedCategories] = useState<string[]>(['Clans & Guilds (GUI)']);
   const [wikiOpen, setWikiOpen] = useState(false);
   const [wikiTab, setWikiTab] = useState<WikiTab>('rules');
+  const [fullWikiOpen, setFullWikiOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -454,7 +507,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const anyOverlayOpen = wikiOpen || mobileMenuOpen || legalOpen;
+    const anyOverlayOpen = wikiOpen || fullWikiOpen || mobileMenuOpen || legalOpen;
     if (!anyOverlayOpen) return;
 
     const prevOverflow = document.body.style.overflow;
@@ -463,6 +516,7 @@ export default function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setWikiOpen(false);
+        setFullWikiOpen(false);
         setMobileMenuOpen(false);
         setLegalOpen(false);
       }
@@ -473,7 +527,7 @@ export default function App() {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [wikiOpen, mobileMenuOpen, legalOpen]);
+  }, [wikiOpen, fullWikiOpen, mobileMenuOpen, legalOpen]);
 
   useEffect(() => {
     setSavedLeaderboardPreference(cookieConsent, survivalCategory);
@@ -608,6 +662,13 @@ export default function App() {
             >
               Rules
             </button>
+            <button
+              type="button"
+              onClick={() => setFullWikiOpen(true)}
+              className="text-[#e6ca85] hover:text-[#f5dfa3] transition-colors py-1 border-b border-transparent hover:border-[#c5a059]/70 whitespace-nowrap shrink-0 cursor-pointer uppercase tracking-[0.14em]"
+            >
+              Wiki
+            </button>
           </nav>
 
           {/* Mobile Menu Trigger */}
@@ -671,6 +732,16 @@ export default function App() {
                 className="py-3.5 border-b border-white/[0.06] text-left text-[#d7dce6] hover:text-white transition-colors cursor-pointer"
               >
                 Rules &amp; Commands
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setFullWikiOpen(true);
+                }}
+                className="py-3.5 border-b border-white/[0.06] text-left text-[#e6ca85] hover:text-[#f5dfa3] transition-colors cursor-pointer font-semibold"
+              >
+                Official Wiki
               </button>
             </nav>
           </motion.div>
@@ -889,8 +960,8 @@ export default function App() {
                     <li className="flex items-start gap-2.5 sm:gap-3">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#c5a059] shrink-0" />
                       <span>
-                        <strong className="font-semibold text-[#f1f2f5]">Villagers &amp; String:</strong>{' '}
-                        Scoop villagers into buckets directly with Right-Click (no sneaking needed!), and generate infinite string with <code className="font-mono text-xs text-[#e6ca85]">/string</code>.
+                        <strong className="font-semibold text-[#f1f2f5]">Shadow Arena &amp; Relics:</strong>{' '}
+                        Duel with custom kits via <code className="font-mono text-xs text-[#e6ca85]">/shadowpvp</code> and hunt 1-of-1 server relics via <code className="font-mono text-xs text-[#e6ca85]">/relics</code>.
                       </span>
                     </li>
                   </ul>
@@ -915,40 +986,74 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="py-3">
-                      <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
-                        Server Address (Java &amp; Bedrock)
-                      </span>
-                      <span className="mt-1 block font-mono text-xs sm:text-sm font-bold text-[#f4f1ea] break-all select-all">
-                        auroriumsmp.net.atbphosting.com
-                      </span>
-                      <span className="mt-1 block text-[10px] sm:text-[11px] text-[#8e98aa] font-mono break-all">
-                        Direct IP: <span className="text-[#d7dce6]">104.234.6.170:25608</span> · Bedrock Port: <span className="text-[#c5a059]">19304</span>
+                    <div className="py-3 space-y-1.5">
+                      <div>
+                        <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                          Java Edition (PC)
+                        </span>
+                        <span className="mt-0.5 block font-mono text-xs sm:text-sm font-bold text-[#f4f1ea] break-all select-all">
+                          auroriumsmp.atbp.cc
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#7c8596] font-semibold">
+                          Bedrock Edition (Mobile / Console)
+                        </span>
+                        <span className="mt-0.5 block font-mono text-xs sm:text-sm font-bold text-[#e6ca85] break-all select-all">
+                          auroriumpe.atbp.cc <span className="text-[#8e98aa] font-normal">· Port</span> 19304
+                        </span>
+                      </div>
+                      <span className="block text-[10px] sm:text-[11px] text-[#8e98aa] font-mono break-all">
+                        Direct IP: <span className="text-[#d7dce6]">104.234.6.170:25608</span> (Java) · <span className="text-[#c5a059]">104.234.6.170:19304</span> (Bedrock)
                       </span>
                     </div>
 
                     <div className="mt-2 flex flex-col gap-2.5 sm:gap-3">
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard('auroriumsmp.net.atbphosting.com', 'survival-ip')}
-                        className={`w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
-                          copiedId === 'survival-ip'
-                            ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
-                            : 'bg-[#c5a059] hover:bg-[#d4b06a] text-[#07090e] border-[#e6ca85]/40 shadow-sm'
-                        }`}
-                      >
-                        {copiedId === 'survival-ip' ? (
-                          <>
-                            <Check className="w-4 h-4 transition-transform duration-200 scale-110" />
-                            <span>Copied auroriumsmp.net.atbphosting.com!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-4 h-4" />
-                            <span>Copy Survival IP</span>
-                          </>
-                        )}
-                      </button>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => copyToClipboard('auroriumsmp.atbp.cc', 'survival-ip')}
+                          className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
+                            copiedId === 'survival-ip'
+                              ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+                              : 'bg-[#c5a059] hover:bg-[#d4b06a] text-[#07090e] border-[#e6ca85]/40 shadow-sm'
+                          }`}
+                        >
+                          {copiedId === 'survival-ip' ? (
+                            <>
+                              <Check className="w-4 h-4 transition-transform duration-200 scale-110" />
+                              <span>Copied Java IP!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-4 h-4" />
+                              <span>Copy Java IP</span>
+                            </>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => copyToClipboard('auroriumpe.atbp.cc', 'survival-bedrock-ip')}
+                          className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[46px] rounded-sm text-xs font-display font-bold uppercase tracking-[0.12em] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer border ${
+                            copiedId === 'survival-bedrock-ip'
+                              ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+                              : 'bg-[#c5a059]/15 hover:bg-[#c5a059]/25 text-[#e6ca85] border-[#c5a059]/45 shadow-sm'
+                          }`}
+                        >
+                          {copiedId === 'survival-bedrock-ip' ? (
+                            <>
+                              <Check className="w-4 h-4 transition-transform duration-200 scale-110" />
+                              <span>Copied Bedrock IP!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-4 h-4" />
+                              <span>Copy Bedrock IP</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <button
@@ -1407,6 +1512,13 @@ export default function App() {
               >
                 Rules &amp; Commands
               </button>
+              <button
+                type="button"
+                onClick={() => setFullWikiOpen(true)}
+                className="text-[#e6ca85] hover:text-[#f5dfa3] transition-colors whitespace-nowrap font-semibold cursor-pointer"
+              >
+                Wiki
+              </button>
               <a
                 href="https://discord.gg/zCfNSwmgc"
                 target="_blank"
@@ -1492,7 +1604,7 @@ export default function App() {
                     id="wiki-drawer-title"
                     className="font-display text-base sm:text-xl font-semibold text-[#f4f1ea] truncate"
                   >
-                    Aurorium Rules &amp; Commands
+                    Aurorium Rules &amp; Guide
                   </h2>
                 </div>
                 <button
@@ -1587,14 +1699,37 @@ export default function App() {
                     >
                       <div>
                         <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#e6ca85]">
-                          auroriumsmp.net.atbphosting.com · Bedrock Port 19304
+                          Java: auroriumsmp.atbp.cc · Bedrock: auroriumpe.atbp.cc (Port 19304)
                         </span>
                         <h3 className="mt-1.5 font-display text-xl font-semibold text-[#f4f1ea]">
-                          Survival Rules &amp; Commands
+                          Complete Aurorium Survival Guide
                         </h3>
                         <p className="mt-2 text-sm leading-relaxed text-[#9aa2b1] [text-wrap:pretty]">
-                          Hide your base, recruit friends to your clan, and build your fortune through trading.
+                          Everything you need to survive, earn money, build a clan, and dominate the reworked Aurorium realm.
                         </p>
+                      </div>
+
+                      {/* Complete Tips to Play on Aurorium */}
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-semibold text-[#f1f2f5] flex items-center gap-2">
+                          <Compass className="w-4 h-4 text-[#c5a059]" />
+                          <span>Complete Tips to Play on Aurorium</span>
+                        </h4>
+                        <div className="divide-y divide-white/[0.07] border border-white/[0.08] rounded-lg bg-[#090c14]">
+                          {SURVIVAL_PLAY_TIPS.map((item) => (
+                            <div key={item.step} className="p-3.5 sm:p-4 flex gap-3.5">
+                              <span className="font-mono text-xs font-bold text-[#e6ca85] tabular-nums pt-0.5 shrink-0">
+                                {item.step}
+                              </span>
+                              <div className="min-w-0">
+                                <h5 className="text-sm font-semibold text-[#f4f1ea]">{item.title}</h5>
+                                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#9aa2b1] [text-wrap:pretty]">
+                                  {item.tip}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
 
                       <div className="space-y-3">
@@ -1610,18 +1745,27 @@ export default function App() {
                         </ul>
                       </div>
 
-                      {/* Villager in a Bucket & Unlimited String Showcase */}
+                      {/* Rework Special Features Showcase */}
                       <div className="p-4 rounded-lg bg-[#0b0e17] border border-[#c5a059]/30">
                         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#e6ca85]">
                           <Package className="w-3.5 h-3.5 text-[#c5a059]" />
-                          <span>Survival Special Features</span>
+                          <span>Aurorium Special Features &amp; Kits</span>
                         </div>
                         <ul className="mt-3 space-y-2 text-xs sm:text-sm text-[#a3aab8] leading-relaxed [text-wrap:pretty]">
                           <li>
-                            • <strong className="text-[#f1f2f5]">Villager in a Bucket:</strong> Right-Click any Villager with an empty bucket to instantly scoop them into a portable Villager Bucket item—no sneaking required! Relocate your trading hall anywhere; deploy with right-click with all professions, master levels, trades, and cured discounts preserved.
+                            • <strong className="text-[#f1f2f5]">Shadow Arena Kits (<code className="font-mono text-xs text-[#e6ca85]">/shadowpvp</code>):</strong> Open the GUI to queue Ranked, Practice, or Wager 1v1s with <strong className="text-[#f1f2f5]">Mace &amp; Spear</strong> (Density III Mace, Sharp IV Lunge II Spear, 32 Wind Charges, 4 Pearls, 1 Totem) or <strong className="text-[#f1f2f5]">Pure Sword</strong> (Sharp V Sword, Healing II &amp; Speed II, no totems or shields).
                           </li>
                           <li>
-                            • <strong className="text-[#f1f2f5]">Unlimited String (/string):</strong> Type <code className="font-mono text-xs text-[#e6ca85]">/string</code> anytime to instantly fill every empty slot in your inventory with 64x stacks of string for cobwebs, scaffolding, and duels.
+                            • <strong className="text-[#f1f2f5]">Built-In Server GUIs:</strong> Type <code className="font-mono text-xs text-[#e6ca85]">/team</code> (Clans), <code className="font-mono text-xs text-[#e6ca85]">/shadowpvp</code> (Duels), <code className="font-mono text-xs text-[#e6ca85]">/au</code> (Relics), <code className="font-mono text-xs text-[#e6ca85]">/homes</code> (Waypoints), <code className="font-mono text-xs text-[#e6ca85]">/shop</code>, or <code className="font-mono text-xs text-[#e6ca85]">/ah</code> — works cleanly on both Java and Bedrock.
+                          </li>
+                          <li>
+                            • <strong className="text-[#f1f2f5]">1-of-1 Relics &amp; Auto-Bounties:</strong> Track the Mace, Riftblade, Echo Horn, and Umbra via <code className="font-mono text-xs text-[#e6ca85]">/relics</code>. Claim your free Iron kit with <code className="font-mono text-xs text-[#e6ca85]">/starter</code>.
+                          </li>
+                          <li>
+                            • <strong className="text-[#f1f2f5]">Graves &amp; Ghost Revive:</strong> Teammates have 3 minutes to punch your tombstone 3 times to revive you on the spot, or type <code className="font-mono text-xs text-[#e6ca85]">/giveup</code> (loot stays safe for 10 minutes).
+                          </li>
+                          <li>
+                            • <strong className="text-[#f1f2f5]">Villager Buckets, VeinMiner &amp; Voice Chat:</strong> Right-click Villagers with an empty bucket to move them with unlimited trades preserved, sneak-mine full ore veins, stack SmartSpawners, and use Simple Voice Chat across Java &amp; Bedrock.
                           </li>
                         </ul>
                       </div>
@@ -1856,6 +2000,11 @@ export default function App() {
         onClose={() => setLegalOpen(false)}
         onChangeTab={setLegalTab}
         onSavePreferences={handleSaveCookieConsent}
+      />
+
+      <AuroriumWiki
+        open={fullWikiOpen}
+        onClose={() => setFullWikiOpen(false)}
       />
 
     </div>

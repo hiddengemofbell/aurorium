@@ -12,6 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
 import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -101,7 +102,21 @@ function createApiClient(apiKey) {
     return res.text();
   }
 
-  return { listDirectory, readFile };
+  async function readBinary(filePath) {
+    const url = `${PANEL_URL}/api/client/servers/${SERVER_ID}/files/contents?file=${encodeURIComponent(filePath)}`;
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'User-Agent': 'AuroriumLeaderboardSync/1.0',
+      },
+    });
+    if (!res.ok) {
+      throw new Error(`Failed to download ${filePath} (HTTP ${res.status})`);
+    }
+    return Buffer.from(await res.arrayBuffer());
+  }
+
+  return { listDirectory, readFile, readBinary };
 }
 
 function parseEssentialsUser(uuid, yamlText) {
@@ -169,25 +184,63 @@ async function main() {
   const apiKey = await resolveApiKey();
   const api = createApiClient(apiKey);
 
-  console.log(`[sync] Fetching Essentials userdata from ${SERVER_ID}...`);
-  const userFiles = (await api.listDirectory('plugins/Essentials/userdata')).filter((e) =>
-    e.name.endsWith('.yml')
-  );
-
-  const users = (
-    await mapLimit(userFiles, 8, async (entry) => {
-      const uuid = entry.name.replace(/\.yml$/i, '').toLowerCase();
-      try {
-        const content = await api.readFile(`plugins/Essentials/userdata/${entry.name}`);
-        return parseEssentialsUser(uuid, content);
-      } catch {
-        return null;
-      }
-    })
-  ).filter((u) => u && u.name && !u.isNpc);
+  let users = [];
+  console.log(`[sync] Fetching ExcellentEconomy database from ${SERVER_ID}...`);
+  try {
+    const dbBuffer = await api.readBinary('plugins/ExcellentEconomy/data.db');
+    const tmpDbPath = path.join(os.tmpdir(), `aurorium-economy-${Date.now()}.db`);
+    await fs.writeFile(tmpDbPath, dbBuffer);
+    try {
+      const db = new DatabaseSync(tmpDbPath, { readOnly: true });
+      const rows = db
+        .prepare('SELECT uuid, name, money, hiddenFromTops FROM excellenteconomy_users')
+        .all();
+      db.close();
+      users = rows
+        .filter((r) => r.uuid && r.name)
+        .map((r) => ({
+          uuid: String(r.uuid).toLowerCase(),
+          name: String(r.name).trim(),
+          money: Number.isFinite(Number(r.money)) ? Number(r.money) : 0,
+          baltopExempt: Boolean(r.hiddenFromTops),
+          isNpc: false,
+        }));
+    } finally {
+      await fs.rm(tmpDbPath, { force: true }).catch(() => {});
+    }
+  } catch (err) {
+    console.log(`[sync] ExcellentEconomy unavailable (${err.message}), falling back to Essentials...`);
+    const userFiles = (await api.listDirectory('plugins/Essentials/userdata')).filter((e) =>
+      e.name.endsWith('.yml')
+    );
+    users = (
+      await mapLimit(userFiles, 8, async (entry) => {
+        const uuid = entry.name.replace(/\.yml$/i, '').toLowerCase();
+        try {
+          const content = await api.readFile(`plugins/Essentials/userdata/${entry.name}`);
+          return parseEssentialsUser(uuid, content);
+        } catch {
+          return null;
+        }
+      })
+    ).filter((u) => u && u.name && !u.isNpc);
+  }
 
   const uuidToName = new Map(users.map((u) => [u.uuid, u.name]));
-  console.log(`[sync] Loaded ${users.length} player profiles.`);
+  try {
+    const rawCache = await api.readFile('usercache.json');
+    const cacheEntries = JSON.parse(rawCache);
+    if (Array.isArray(cacheEntries)) {
+      for (const entry of cacheEntries) {
+        if (entry?.uuid && entry?.name && !uuidToName.has(entry.uuid.toLowerCase())) {
+          uuidToName.set(entry.uuid.toLowerCase(), String(entry.name).trim());
+        }
+      }
+    }
+  } catch {
+    // Optional usercache.json
+  }
+  console.log(`[sync] Loaded ${users.length} economy profiles (${uuidToName.size} total known players).`);
 
   console.log(`[sync] Fetching BetterTeams clan info...`);
   const teamFiles = (await api.listDirectory('plugins/BetterTeams/teamInfo')).filter((e) =>

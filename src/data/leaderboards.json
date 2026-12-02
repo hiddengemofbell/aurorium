@@ -1,23 +1,194 @@
 {
-  "lastUpdated": "2026-11-28T13:50:00.000Z",
+  "lastUpdated": "2026-12-02T06:10:05.734Z",
   "boards": {
     "richest": {
       "label": "The Richest",
       "metricHeader": "Balance",
       "secondaryHeader": "Clan",
-      "entries": []
+      "entries": [
+        {
+          "rank": 1,
+          "name": "not.Kevin",
+          "avatarUser": "not.Kevin",
+          "secondaryLabel": "ESMIRINGHOY",
+          "metricDisplay": "$1,220",
+          "subMetric": "Rank #1 All-Time"
+        },
+        {
+          "rank": 2,
+          "name": "_jdct",
+          "avatarUser": "_jdct",
+          "secondaryLabel": "Achiles",
+          "metricDisplay": "$771",
+          "subMetric": "Rank #2 All-Time"
+        },
+        {
+          "rank": 3,
+          "name": "MaxieTine",
+          "avatarUser": "MaxieTine",
+          "secondaryLabel": "Achiles",
+          "metricDisplay": "$750",
+          "subMetric": "Rank #3 All-Time"
+        },
+        {
+          "rank": 4,
+          "name": "Blacklisted",
+          "avatarUser": "Blacklisted",
+          "secondaryLabel": "TheList",
+          "metricDisplay": "$238",
+          "subMetric": "Top 5 Economy"
+        },
+        {
+          "rank": 5,
+          "name": "Bambowie",
+          "avatarUser": "Bambowie",
+          "secondaryLabel": "Solo Nomad",
+          "metricDisplay": "$70",
+          "subMetric": "Top 5 Economy"
+        },
+        {
+          "rank": 6,
+          "name": "tizkaizen",
+          "avatarUser": "tizkaizen",
+          "secondaryLabel": "echo",
+          "metricDisplay": "$54",
+          "subMetric": "Top Trader"
+        },
+        {
+          "rank": 7,
+          "name": "Whitelisted",
+          "avatarUser": "Whitelisted",
+          "secondaryLabel": "TheList",
+          "metricDisplay": "$9",
+          "subMetric": "Top Trader"
+        },
+        {
+          "rank": 8,
+          "name": "_Honeydew_",
+          "avatarUser": "_Honeydew_",
+          "secondaryLabel": "echo",
+          "metricDisplay": "$4",
+          "subMetric": "Active Trader"
+        }
+      ]
     },
     "clans": {
       "label": "Top Clans",
       "metricHeader": "Clan Power",
       "secondaryHeader": "",
-      "entries": []
+      "entries": [
+        {
+          "rank": 1,
+          "name": "TheList",
+          "avatarUser": "",
+          "secondaryLabel": "",
+          "metricDisplay": "6 Score",
+          "subMetric": "Top Raid Score"
+        },
+        {
+          "rank": 2,
+          "name": "ESMIRINGHOY",
+          "avatarUser": "",
+          "secondaryLabel": "",
+          "metricDisplay": "1 Score",
+          "subMetric": "Active Clan"
+        },
+        {
+          "rank": 3,
+          "name": "echo",
+          "avatarUser": "",
+          "secondaryLabel": "",
+          "metricDisplay": "Level 1",
+          "subMetric": "Active Guild"
+        },
+        {
+          "rank": 4,
+          "name": "Achiles",
+          "avatarUser": "",
+          "secondaryLabel": "",
+          "metricDisplay": "Level 1",
+          "subMetric": "Active Guild"
+        },
+        {
+          "rank": 5,
+          "name": "cuties",
+          "avatarUser": "",
+          "secondaryLabel": "",
+          "metricDisplay": "Level 1",
+          "subMetric": "Active Guild"
+        }
+      ]
     },
     "bounties": {
       "label": "Most Wanted",
       "metricHeader": "Bounty / Kills",
       "secondaryHeader": "Contract / Clan",
-      "entries": []
+      "entries": [
+        {
+          "rank": 1,
+          "name": "ellie",
+          "avatarUser": "ellie",
+          "secondaryLabel": "TheList",
+          "metricDisplay": "10 Kills",
+          "subMetric": "Top Outlaw Slayer"
+        },
+        {
+          "rank": 2,
+          "name": "Whitelisted",
+          "avatarUser": "Whitelisted",
+          "secondaryLabel": "TheList",
+          "metricDisplay": "7 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 3,
+          "name": "RxvynX",
+          "avatarUser": "RxvynX",
+          "secondaryLabel": "Solo Hunter",
+          "metricDisplay": "3 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 4,
+          "name": "rifrt",
+          "avatarUser": "rifrt",
+          "secondaryLabel": "Solo Hunter",
+          "metricDisplay": "3 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 5,
+          "name": "ERENH",
+          "avatarUser": "ERENH",
+          "secondaryLabel": "Solo Hunter",
+          "metricDisplay": "2 Kills",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 6,
+          "name": "MaxieTine",
+          "avatarUser": "MaxieTine",
+          "secondaryLabel": "Achiles",
+          "metricDisplay": "1 Kill",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 7,
+          "name": "nvura",
+          "avatarUser": "nvura",
+          "secondaryLabel": "Solo Hunter",
+          "metricDisplay": "1 Kill",
+          "subMetric": "Confirmed PvP Kills"
+        },
+        {
+          "rank": 8,
+          "name": "not.Kevin",
+          "avatarUser": "not.Kevin",
+          "secondaryLabel": "ESMIRINGHOY",
+          "metricDisplay": "1 Kill",
+          "subMetric": "Confirmed PvP Kills"
+        }
+      ]
     }
   }
 }

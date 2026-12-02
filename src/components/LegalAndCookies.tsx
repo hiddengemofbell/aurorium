@@ -134,7 +134,7 @@ const TERMS_SECTIONS = [
   {
     code: '01',
     title: 'Acceptance of Terms',
-    body: 'By accessing this website, joining Aurorium Survival (auroriumsmp.net.atbphosting.com), or joining Aurorium Lifesteal (aurorium.atbp.fun), you agree to follow these Terms & Conditions and all in-game Server Rules. If you do not agree, please do not use our website or connect to our Minecraft realms.',
+    body: 'By accessing this website, joining Aurorium Survival (auroriumsmp.atbp.cc / auroriumpe.atbp.cc), or joining Aurorium Lifesteal (aurorium.atbp.fun), you agree to follow these Terms & Conditions and all in-game Server Rules. If you do not agree, please do not use our website or connect to our Minecraft realms.',
   },
   {
     code: '02',
