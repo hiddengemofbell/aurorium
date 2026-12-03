@@ -1066,7 +1066,7 @@ export default function App() {
                         </button>
 
                         <a
-                          href="https://discord.gg/zCfNSwmgc"
+                          href="https://discord.gg/sKH5jwvPsS"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-sm border border-[#c5a059]/35 bg-[#c5a059]/10 hover:bg-[#c5a059]/20 active:scale-[0.98] text-[#e6ca85] text-xs font-display font-semibold tracking-wider uppercase transition-all duration-200 whitespace-nowrap shrink-0"
@@ -1520,7 +1520,7 @@ export default function App() {
                 Wiki
               </button>
               <a
-                href="https://discord.gg/zCfNSwmgc"
+                href="https://discord.gg/sKH5jwvPsS"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#e6ca85] hover:text-[#f5dfa3] transition-colors whitespace-nowrap font-semibold"
